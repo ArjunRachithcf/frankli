@@ -12,7 +12,7 @@ const tables = (() => { try { return JSON.parse(readFileSync(new URL('../data/es
 if (tables) globalThis.FRANKLI_DATA = tables;
 const E = new Function(code + `; return { PARAMS, COMMUNES, knownCoef, communesOf, communeName, syncCoef, computeTax, previewIndividual, fedTariff, frRate, frTax,
   fedTwoEarner, frChildDeductions, computePerson, computeAllowances, defaultState, cleanState, defaultStore, cleanStore, openYear, employmentInfo,
-  parseAmount, parseCertificateAnswer, certificateChecks, applyCertificate, removeCertificate, annualOf, frWealth, formSheet, commuteCost, followingPeriod, parseRate, parseNumber, autoRate, pensionOf, CANTON_NAMES, CANTON_RULES, CANTON_DATA, stretch, averageRate, cantonWealthTax, cantonSocial, allInCosts, isReady };`)();
+  parseAmount, parseCertificateAnswer, certificateChecks, applyCertificate, removeCertificate, annualOf, frWealth, formSheet, commuteCost, followingPeriod, parseRate, parseNumber, autoRate, pensionOf, CANTON_NAMES, CANTON_RULES, CANTON_DATA, stretch, averageRate, cantonWealthTax, cantonSocial, allInCosts, isReady, COPY_PARTS, copyParts, copySame };`)();
 // Tests 1 to 48 were written with fixed pension amounts: 450 and 400 a month, mode "amount"
 // The household behind the expected amounts: an invented family with a job abroad, a job change and a birth during the year
 const freshState = () => {
@@ -747,6 +747,34 @@ test('76 the server answers this computer and the home network only', () => {
   const d = await pull({}, x => said.push(x), async (t, y) => { asked.push(t + y); return raw[y][key[t]]; }, async () => { throw new Error('offline'); });
   test('77 six requests, and a missing Valais list does not stop it', () => { assert.equal(asked.length, 6); assert.equal(d.communes.VS.length, 2); assert.ok(said.some(x => /offline/.test(x))); assert.match(d.checked, /^\d{4}-\d\d-\d\d$/); });
 }
+
+// Copying from the year before
+const twoYears = () => {
+  const st = { v: 2, year: 2025, years: { 2025: E.defaultState() } }, a = st.years[2025]; a.year = 2025; a.children = a.children.slice(0, 1);
+  Object.assign(a.household, { premiums: 11000, subsidies: 900, assets: 5000 }); a.edited['household.premiums'] = true; Object.assign(a.persons[1], { commute: 1234, mealDays: 77 }); a.persons[0].birthYear = 1980; a.edited['personA.birthYear'] = true; a.children[0].childcare = 4321;
+  st.years[2026] = E.defaultState(); return [a, st.years[2026], st];
+};
+test('78 copy from last year: only the chosen parts, and what is an example stays one', () => {
+  const [a, b] = twoYears(), jobs = JSON.stringify(b.persons.map(p => p.periods)), before = JSON.stringify(a);
+  E.copyParts(a, b, ['premiums', 'care', 'travel', 'people']);
+  assert.deepEqual([b.household.premiums, b.household.subsidies, b.household.assets], [11000, 900, 0]); assert.equal(b.children[0].childcare, 4321); assert.equal(b.children[1].childcare, 0, 'the baby stays'); assert.equal(b.children.length, 2);
+  assert.deepEqual([b.persons[1].commute, b.persons[1].mealDays, b.persons[0].birthYear], [1234, 77, 1980]);
+  assert.ok(b.edited['household.premiums'] && b.edited['personA.birthYear']); assert.ok(!b.edited['c1.childcare'], 'an example stays an example');
+  assert.equal(JSON.stringify(b.persons.map(p => p.periods)), jobs); assert.equal(JSON.stringify(a), before, 'last year is not touched'); finite(E.computeTax(b));
+  for (const k of ['premiums', 'care', 'travel', 'people', 'medical']) assert.ok(E.copySame(a, b, k), k); assert.ok(!E.copySame(a, b, 'wealth'));
+});
+test('79 copied jobs: the one of December, for the whole year', () => {
+  const [a, b] = twoYears(); assert.ok(!E.copySame(a, b, 'jobs')); a.persons[0].periods[1].bonus = 5000; E.copyParts(a, b, ['jobs']);
+  assert.deepEqual(b.persons.map(p => p.periods.map(x => [x.label, x.from, x.to, x.annual, x.bonus])), [[['New job', 1, 12, 108000, 0]], [['', 1, 12, 84000, 0]]]);
+  assert.ok(E.copySame(a, b, 'jobs')); const ids = b.persons.flatMap(p => p.periods.map(x => x.id)); assert.equal(new Set(ids).size, 2); assert.deepEqual(E.cleanState(JSON.parse(JSON.stringify(b)), 2026), b, 'survives saving');
+  const [c, d] = twoYears(); E.applyCertificate(c.persons[1].periods[0], certData({ year: 2025, periodFrom: '2025-01-01', periodTo: '2025-12-31', f8_gross_total: 60000 }), 0, 'manual', 2025); E.copyParts(c, d, ['jobs']);
+  const x = d.persons[1].periods[0]; assert.equal(x.certificate, null); assert.equal(x.annual, 60000); assert.ok(d.edited[x.id + '.annual']);
+});
+test('80 copied address: the one of December, with its rate', () => {
+  const [a, b] = twoYears(); a.residence.periods = [{ id: 'a1', from: 1, to: 5, canton: 'VD', commune: 'Lausanne' }, { id: 'a2', from: 6, to: 12, canton: 'FR', commune: 'Bulle' }]; a.residence.coef = 77; a.edited['residence.coef'] = true;
+  assert.ok(!E.copySame(a, b, 'address')); E.copyParts(a, b, ['address']);
+  assert.deepEqual(b.residence.periods.map(x => [x.from, x.to, x.canton, x.commune]), [[1, 12, 'FR', 'Bulle']]); assert.equal(b.residence.coef, 77); assert.ok(E.copySame(a, b, 'address'));
+});
 
 console.log(`\n${passed} passed, ${failed} failed${skipped ? `, ${skipped} left out (they need the federal tables: run node server.mjs once)` : ''}`);
 process.exit(failed ? 1 : 0);

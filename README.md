@@ -42,6 +42,7 @@ Reading a salary certificate from a photo or PDF works only when the page runs a
 | Work | Swiss employers, employers of record (EOR), and EU/EFTA employers where you pay the contributions yourself (ANobAG) |
 | During the year | Changes of job, address and currency, month by month |
 | Family | Allowances of all cantons, daycare, births during the year |
+| Next year | Copy costs, names, address or jobs from the year before |
 | Tax return | The amounts, line by line, with the codes used in FriTax (Fribourg only) |
 | Individual taxation | Preview for couples. It takes effect in 2032 |
 

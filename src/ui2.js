@@ -240,6 +240,7 @@ function drawYear(r) {
   $('year-rows').innerHTML = rowButton('data-open="household"', 'Household', `${isMarried() ? 'Married' : 'Single'}`, '')
     + rowButton('data-open="address"', 'Where you lived', list.map(a => esc(a.commune.trim() || CANTON[a.canton])).join(', '), '')
     + kids.map(c => rowButton(`data-open="child" data-id="${c.id}"`, esc(c.name.trim() || 'Child'), bornText(c), '')).join('')
+    + (lastYear() && copyChanges().length ? rowButton('data-open="copy"', `Copy from ${state.year - 1}`, 'Take over costs, names or jobs from last year', '') : '')
     + rowButton('data-open="allowances"', 'Family allowances', r.allowances.overridden ? 'As you received them' : 'Worked out month by month', chf(r.allowances.total))
     + rowButton('data-open="pay"', 'Pay month by month', 'After social contributions and pension', chf(sum(r.persons, p => p.cashNet)))
     + rowButton('data-open="income"', 'From gross to taxable income', 'Every deduction, federal and cantonal', '');

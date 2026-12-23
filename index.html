@@ -85,7 +85,7 @@ button { border: 0; background: none; padding: 0; text-align: left; cursor: poin
 #lens { position: absolute; top: 4px; left: 0; height: calc(100% - 8px); border-radius: 26px; background: var(--lens); box-shadow: inset 0 1px 1px rgba(255,255,255,.7), 0 2px 8px rgba(70,0,10,.14); transition: left .52s var(--spring), width .52s var(--spring), transform .34s cubic-bezier(.34,1.5,.64,1); }
 #lens.moving { transform: scale(1.14, 1.16); }
 #plus { position: fixed; z-index: 21; right: 16px; bottom: calc(20px + var(--safe)); width: 60px; height: 60px; border-radius: 30px; overflow: hidden; transition: width .5s var(--spring), height .5s var(--spring); }
-#plus.open { width: 272px; height: 220px; }
+#plus.open { width: 272px; height: var(--ph, 220px); }
 #plus-btn { position: absolute; right: 0; bottom: 0; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; color: var(--red); transition: opacity .2s, visibility .2s; }
 #plus.open #plus-btn { opacity: 0; visibility: hidden; }
 #plus .menu { position: absolute; right: 0; bottom: 0; width: 272px; padding: 10px 24px; }
@@ -365,6 +365,7 @@ textarea { width: 100%; min-height: 180px; border: 0; border-radius: 16px; backg
 .stepper button { width: 64px; height: 64px; border-radius: 32px; background: var(--key); display: flex; align-items: center; justify-content: center; }
 .switch { width: 100%; min-height: 64px; border-top: 1px solid var(--rule); display: flex; align-items: center; font-size: 19px; font-weight: 600; } .switch > span { flex: 1; }
 .switch i { position: relative; width: 64px; height: 34px; border-radius: 17px; background: color-mix(in srgb, var(--ink) 24%, var(--bg)); transition: background .3s; } .switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 38px; height: 28px; border-radius: 14px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.22); transition: left .45s var(--spring); }
+.switch.small { font-size: 16px; padding: 10px 0; text-align: left; gap: 14px; } .switch.small b { display: block; font-weight: 600; } .switch.small small { display: block; margin-top: 3px; font-size: 13px; line-height: 17px; font-weight: 400; opacity: .72; } .switch.small i { flex: none; }
 .switch[aria-checked="true"] i { background: var(--act); } .switch[aria-checked="true"] i::after { left: 23px; }
 .mband { display: flex; gap: 3px; margin: 8px 0 14px; } .mband button { flex: 1; height: 56px; border-radius: 9px; background: var(--com); color: var(--on-com); font-size: 14px; font-weight: 600; text-align: center; transition: background .3s; } .mband .on { background: var(--act); color: #fff; }
 .jband { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; margin: 14px 0 6px; } .jband button { height: 60px; border-radius: 16px; background: var(--com); color: var(--on-com); padding: 0 12px; font-size: 14px; line-height: 17px; font-weight: 600; overflow: hidden; transition: background .3s; } .jband .on { background: var(--act); color: #fff; }
@@ -390,7 +391,7 @@ textarea { width: 100%; min-height: 180px; border: 0; border-radius: 16px; backg
   #year { left: 24px; height: 52px; --yw: 112px; } #year-btn { height: 52px; padding: 0 22px; font-size: 19px; }
   #set { right: 90px; width: 52px; height: 52px; } #set-btn { width: 52px; height: 52px; } #set.open { width: 320px; } #set .menu { top: 52px; width: 320px; } #set-title { line-height: 52px; font-size: 19px; } #year.open { width: 190px; } #year .menu { width: 190px; }
   #plus { top: 22px; bottom: auto; right: 24px; width: 52px; height: 52px; border-radius: 26px; } #plus-btn { top: 0; bottom: auto; width: 52px; height: 52px; }
-  #plus.open { width: 300px; height: 272px; } #plus.open #plus-btn { opacity: 1; visibility: visible; } #plus-btn svg { transition: transform .5s var(--spring); } #plus.open #plus-btn svg { transform: rotate(45deg); }
+  #plus.open { width: 300px; height: var(--ph, 272px); } #plus.open #plus-btn { opacity: 1; visibility: visible; } #plus-btn svg { transition: transform .5s var(--spring); } #plus.open #plus-btn svg { transform: rotate(45deg); }
   #plus .menu { top: 50px; bottom: auto; width: 300px; }
   #tabs { left: calc(50vw - 246px); top: 22px; bottom: auto; width: 492px; height: 52px; } #tabs button { font-size: 16px; } #tabs [data-view="year"] { display: none; }
   #tabs .d { display: inline; } #tabs .p { display: none; } #lens { background: var(--soft); }
@@ -508,7 +509,7 @@ textarea { width: 100%; min-height: 180px; border: 0; border-radius: 16px; backg
 </nav>
 <div class="glass" id="plus">
   <button type="button" id="plus-btn" aria-label="Add" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
-  <div class="menu"><button type="button" data-add="scan">Scan salary certificate</button><button type="button" data-add="job">Add a job change</button><button type="button" data-add="move">Add a move</button><button type="button" data-add="child">Add a child</button></div>
+  <div class="menu"><button type="button" data-add="copy" hidden></button><button type="button" data-add="scan">Scan salary certificate</button><button type="button" data-add="job">Add a job change</button><button type="button" data-add="move">Add a move</button><button type="button" data-add="child">Add a child</button></div>
 </div>
 <dialog id="sheet" class="glass thick" aria-labelledby="sheet-title">
   <div class="shead"><div><h2 id="sheet-title" tabindex="-1"></h2><p class="sub" id="sheet-sub"></p></div><button type="button" class="round press" data-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>
@@ -1871,6 +1872,62 @@ const EXAMPLE_PENSION = { p1: 450, p2: 450, p3: 400 }; // the examples of the fi
 const EXAMPLE_FIELDS = ['personA.birthYear', 'personB.birthYear', 'p1.annual', 'p1.pension', 'p1.nbu', 'p2.annual', 'p2.pension', 'p2.nbu', 'p3.annual', 'p3.pension', 'p3.nbu',
   'c1.year', 'c1.month', 'c1.childcare', 'c2.year', 'c2.month', 'c2.childcare', 'household.premiums'];
 
+/* ---------- Copying from the year before ---------- */
+
+// What can be taken over, part by part. h: household fields, p: fields of each person, c: fields of each child.
+const COPY_PARTS = {
+  people: { h: ['civil', 'soloParent'], p: ['name', 'birthYear', 'church'], c: ['name', 'year', 'month', 'home', 'education'] },
+  premiums: { h: ['premiums', 'subsidies', 'otherPremiums', 'rent'] },
+  care: { c: ['childcare'] },
+  travel: { p: ['commuteMode', 'commute', 'commuteKm', 'commuteDays', 'mealDays', 'canteen'] },
+  medical: { h: ['medical', 'donations'] },
+  pension: { p: ['p3a', 'buyin'] },
+  wealth: { h: ['assets', 'debts', 'savingsInterest'] },
+  other: { p: ['training', 'otherIncome', 'otherDed'] },
+  jobs: {}, address: {}
+};
+const sameChild = (list, c) => list.find(x => x.id === c.id) || list.find(x => x.year === c.year && x.month === c.month);
+const decemberJobs = p => p.periods.filter(x => periodActive(x) && x.to === 12);
+// The rows a part consists of: [object in the old year, object in the new year, field names]. Children who are missing in the new year have no second object.
+function copyPairs(from, to, part) {
+  const { h = [], p = [], c = [] } = COPY_PARTS[part];
+  return [...(h.length ? [[from.household, to.household, h, 'household', 'household']] : []), ...(p.length ? from.persons.map((x, i) => [x, to.persons[i], p, x.id, to.persons[i].id]) : []),
+    ...(c.length ? from.children.map(x => { const y = sameChild(to.children, x); return [x, y || null, c, x.id, y?.id]; }) : [])];
+}
+const jobFacts = x => { const { id, from, to, label, bonus, otherContrib, rate, certificate, ...rest } = asEstimate(x); return JSON.stringify(rest); };
+// True when copying this part would change nothing
+function copySame(from, to, part) {
+  if (part === 'address') { const a = addressIn(from, 12), list = to.residence.periods; return list.every(x => x.canton === a.canton && communeName(x.canton, x.commune) === communeName(a.canton, a.commune)); }
+  if (part === 'jobs') return from.persons.every((p, i) => { const a = decemberJobs(p), b = to.persons[i].periods; return a.length === b.length && a.every((x, k) => b[k].from === 1 && b[k].to === 12 && jobFacts(x) === jobFacts(b[k])); });
+  return copyPairs(from, to, part).every(([a, b, fields]) => (b ? fields.every(f => a[f] === b[f]) : part !== 'people'));
+}
+// Copies the chosen parts into the later year. A value that was only an example stays marked as one.
+function copyParts(from, to, parts) {
+  const mark = (oldKey, newKey) => {
+    const example = (EXAMPLE_FIELDS.includes(oldKey) || from.examples[oldKey]) && !from.edited[oldKey];
+    if (example) { delete to.edited[newKey]; to.examples[newKey] = true; } else { to.edited[newKey] = true; delete to.examples[newKey]; }
+  };
+  for (const part of Object.keys(COPY_PARTS).filter(x => parts.includes(x))) {
+    for (const [a, b, fields, oldId, newId] of copyPairs(from, to, part)) {
+      if (b) fields.forEach(f => { if (a[f] === b[f] && !from.edited[`${oldId}.${f}`]) return; b[f] = a[f]; mark(`${oldId}.${f}`, `${newId}.${f}`); });
+      else if (part === 'people') { const id = 'c' + to.nextId++; to.children.push({ ...a, id }); ['year', 'month', 'childcare'].forEach(f => mark(`${oldId}.${f}`, `${id}.${f}`)); }
+    }
+    if (part === 'jobs') from.persons.forEach((p, i) => {
+      to.persons[i].periods = decemberJobs(p).map(x => {
+        const id = 'p' + to.nextId++, job = asEstimate(x);
+        ['annual', 'nbu', 'pension', 'canton'].forEach(f => mark(`${x.id}.${f}`, `${id}.${f}`)); if (x.certificate) { to.edited[id + '.annual'] = true; delete to.examples[id + '.annual']; }
+        return withRate({ ...job, id, from: 1, to: 12, bonus: 0, otherContrib: 0, rate: null, rateSource: hasFederalRate(job) ? 'auto' : 'user' }, PARAMS[to.year]);
+      });
+    });
+    if (part === 'address') {
+      const a = addressIn(from, 12), id = 'a' + to.nextId++, own = from.edited['residence.coef'];
+      to.residence.periods = [{ ...a, id, from: 1, to: 12 }];
+      for (const f of ['coef', 'index']) { delete to.edited['residence.' + f]; to.residence[f] = from.residence[f]; if (own && f === 'coef') to.edited['residence.coef'] = true; }
+      syncCoef(to);
+    }
+  }
+}
+
 // Rebuilds one clean tax year from saved or pasted data, and converts older formats (one address, monthly salaries). Unknown or invalid values fall back to defaults.
 function cleanState(raw, taxYear = 2026) {
   const base = defaultState();
@@ -2123,7 +2180,23 @@ const premiumFields = () => field('household', 'premiums', 'Health insurance pre
 const receivedField = () => field('household', 'allowanceOverride', 'Total actually received (optional)', { optional: true, hint: 'If filled, this replaces the calculated total, birth allowance included.' });
 const inExpert = () => document.body.dataset.view === 'expert';
 
+// Copying from the year before: what is switched on, and the year as it was, for one step back
+let copyOn = null, copyUndo = null;
+const COPY_TEXT = { people: ['Names, births and civil status', ''], premiums: ['Health premiums and rent', ''], care: ['Daycare', ''], travel: ['Commuting and meals', 'Way to work, days and meals away'], medical: ['Medical costs and donations', ''], pension: ['Pillar 3a and buy-ins', ''], wealth: ['Savings and wealth', ''], other: ['Training and other items', ''], jobs: ['Jobs', 'The December job, for the whole year. Replaces all jobs'], address: ['Where you lived', 'The December address, for the whole year'] };
+const copyTotal = { premiums: y => y.household.premiums + y.household.otherPremiums + y.household.rent - y.household.subsidies, care: y => sum(y.children, c => c.childcare), medical: y => y.household.medical + y.household.donations, pension: y => sum(y.persons, p => p.p3a + p.buyin), wealth: y => y.household.assets - y.household.debts, other: y => sum(y.persons, p => p.training + p.otherIncome + p.otherDed) };
+const lastYear = () => store.years[state.year - 1] || null;
+const copyChanges = () => Object.keys(COPY_PARTS).filter(k => !copySame(lastYear(), state, k));
+const copyNote = k => (copyTotal[k] && copyTotal[k](lastYear()) !== copyTotal[k](state) ? `<span>${state.year - 1}: CHF ${chf(copyTotal[k](lastYear()))}</span>, <span>now: CHF ${chf(copyTotal[k](state))}</span>` : COPY_TEXT[k][1]);
 const SHEET = {
+  copy() {
+    if (!lastYear()) return null;
+    const list = copyChanges(), before = state.year - 1;
+    if (!copyOn) copyOn = new Set(list.filter(k => k !== 'jobs' && k !== 'address')); // these two replace a whole list, so they start switched off
+    const on = list.filter(k => copyOn.has(k));
+    return { title: `Copy from ${before}`, sub: `Into ${state.year}`, body: (list.length ? `<p class="info">Whatever you switch on replaces the entry for ${state.year}. Parts that are already the same are not listed.</p>` : `<p class="info">Everything is already the same as in ${before}.</p>`)
+      + list.map(k => `<button type="button" class="switch small press" role="switch" aria-checked="${copyOn.has(k)}" data-copy-part="${k}"><span><b>${COPY_TEXT[k][0]}</b><small>${copyNote(k)}</small></span><i></i></button>`).join('')
+      + `<div class="actions">${on.length ? '<button type="button" class="main" id="copy-go">Copy</button>' : ''}${copyUndo?.year === state.year ? '<button type="button" id="copy-undo">Undo the last copy</button>' : ''}</div><p class="line" id="copy-msg" role="status">${copyUndo?.fresh ? 'Values copied.' : ''}</p>` };
+  },
   job(id) {
     const x = findObject(id), who = x && ownerOf(x);
     if (!who) return null;
@@ -2238,6 +2311,7 @@ let closing = 0;
 function openSheet(type, id) {
   const dlg = $('sheet');
   closeMenus(); clearTimeout(closing);
+  if (type === 'copy') { copyOn = null; if (copyUndo) copyUndo.fresh = false; }
   sheet = { type, id };
   $('sheet-body').innerHTML = '';
   drawSheet();
@@ -2742,6 +2816,7 @@ function drawYear(r) {
   $('year-rows').innerHTML = rowButton('data-open="household"', 'Household', `${isMarried() ? 'Married' : 'Single'}`, '')
     + rowButton('data-open="address"', 'Where you lived', list.map(a => esc(a.commune.trim() || CANTON[a.canton])).join(', '), '')
     + kids.map(c => rowButton(`data-open="child" data-id="${c.id}"`, esc(c.name.trim() || 'Child'), bornText(c), '')).join('')
+    + (lastYear() && copyChanges().length ? rowButton('data-open="copy"', `Copy from ${state.year - 1}`, 'Take over costs, names or jobs from last year', '') : '')
     + rowButton('data-open="allowances"', 'Family allowances', r.allowances.overridden ? 'As you received them' : 'Worked out month by month', chf(r.allowances.total))
     + rowButton('data-open="pay"', 'Pay month by month', 'After social contributions and pension', chf(sum(r.persons, p => p.cashNet)))
     + rowButton('data-open="income"', 'From gross to taxable income', 'Every deduction, federal and cantonal', '');
@@ -3832,7 +3907,22 @@ const WORDS = [["Tax","Impôt","Steuern"],
 ["{0} per child","{0} par enfant","{0} pro Kind"],
 ["Cantonal tax","Impôt cantonal","Kantonssteuer"],
 ["Canton and commune are an estimate.","Canton et commune : estimation.","Kanton und Gemeinde sind geschätzt."],
-["The tables for {0} are read only when Frankli runs on your own computer with its local server. The totals show federal tax only.","{0} : les tables ne sont lues que si Frankli tourne sur votre ordinateur avec son serveur local. Les totaux ne montrent que l’impôt fédéral.","{0}: Die Tabellen werden nur gelesen, wenn Frankli mit dem lokalen Server auf Ihrem Computer läuft. Die Totale zeigen nur die Bundessteuer."]];
+["The tables for {0} are read only when Frankli runs on your own computer with its local server. The totals show federal tax only.","{0} : les tables ne sont lues que si Frankli tourne sur votre ordinateur avec son serveur local. Les totaux ne montrent que l’impôt fédéral.","{0}: Die Tabellen werden nur gelesen, wenn Frankli mit dem lokalen Server auf Ihrem Computer läuft. Die Totale zeigen nur die Bundessteuer."],
+["Copy from {0}","Copier depuis {0}","Aus {0} übernehmen"],
+["Into {0}","Vers {0}","Nach {0}"],
+["Copy","Copier","Übernehmen"],
+["Values copied.","Valeurs copiées.","Werte übernommen."],
+["Undo the last copy","Annuler la dernière copie","Letzte Übernahme rückgängig machen"],
+["Whatever you switch on replaces the entry for {0}. Parts that are already the same are not listed.","Ce que vous activez remplace l’entrée de {0}. Les parties déjà identiques ne sont pas listées.","Was Sie einschalten, ersetzt den Eintrag für {0}. Bereits gleiche Teile sind nicht aufgeführt."],
+["Everything is already the same as in {0}.","Tout est déjà identique à {0}.","Alles ist schon gleich wie {0}."],
+["Take over costs, names or jobs from last year","Reprendre frais, noms ou emplois de l’année passée","Kosten, Namen oder Stellen vom Vorjahr übernehmen"],
+["Names, births and civil status","Noms, naissances et état civil","Namen, Geburten und Zivilstand"],
+["Health premiums and rent","Primes maladie et loyer","Krankenkassenprämien und Miete"],
+["Way to work, days and meals away","Trajet, jours et repas à l’extérieur","Arbeitsweg, Tage und auswärtige Mahlzeiten"],
+["The December job, for the whole year. Replaces all jobs","L’emploi de décembre, pour toute l’année. Remplace tous les emplois","Die Stelle vom Dezember, für das ganze Jahr. Ersetzt alle Stellen"],
+["The December address, for the whole year","L’adresse de décembre, pour toute l’année","Die Adresse vom Dezember, für das ganze Jahr"],
+["{0}: CHF {1}","{0} : CHF {1}","{0}: CHF {1}"],
+["now: CHF {0}","actuel : CHF {0}","jetzt: CHF {0}"]];
 // English texts that read badly with "You" as a name
 const PLAIN = [["Enter the year of birth of You: {0}", "Enter your year of birth: {0}"], ["Confirm You's employment dates{0}", "Confirm your employment dates{0}"], ["You is a church member. {0}", "You are a church member. {0}"],
   ["Pension of You, {0}", "Your pension, {0}"], ["Salary of You, {0}", "Your salary, {0}"], ["You: allowance amounts for {0} are not loaded. You is left out of the allowance calculation while living there.", "Allowance amounts for {0} are not loaded, so you are left out of the allowance calculation while living there."]];
@@ -4021,6 +4111,11 @@ function drawYearMenu() {
   $('year-menu').innerHTML = [...YEARS].sort((a, b) => b - a).map(y => `<button type="button" data-go-year="${y}" aria-pressed="${y === state.year}"><span>${y}</span>${y === state.year ? TICK : ''}</button>`).join('');
   $('year').style.setProperty('--yh', $('year-btn').offsetHeight + YEARS.length * 51 + 8 + 'px');
 }
+function drawPlus() {
+  const b = document.querySelector('[data-add="copy"]');
+  b.hidden = !lastYear(); b.textContent = `Copy from ${state.year - 1}`;
+  $('plus').style.setProperty('--ph', (desk.matches ? 272 : 220) + (b.hidden ? 0 : 50) + 'px');
+}
 function drawSettings() {
   $('set-menu').innerHTML = segment([['en', 'English'], ['fr', 'Fran\u00e7ais'], ['de', 'Deutsch']], ui.lang, 'data-lang', 'Language') + segment([['auto', 'Automatic'], ['light', 'Day'], ['dark', 'Night']], ui.theme, 'data-theme-set', 'Day or night') + `<button type="button" class="sw" role="switch" aria-checked="${ui.expert}" data-expert><span>Expert mode</span><i></i></button>` + '<button type="button" data-ask>Go through the questions</button><button type="button" data-open="data">Save or load your data</button><button type="button" data-open="sources">Where the numbers come from</button><button type="button" data-open="individual">Individual taxation from 2032</button>';
   $('set').style.setProperty('--sh', $('set-btn').offsetHeight + 116 + 5 * 51 + 6 + 'px');
@@ -4033,7 +4128,7 @@ function toggleMenu(id) {
   const open = !$(id).classList.contains('open');
   closeMenus();
   if (!open) return;
-  if (id === 'year') drawYearMenu(); else if (id === 'set') drawSettings(); else document.body.classList.add('adding');
+  if (id === 'year') drawYearMenu(); else if (id === 'set') drawSettings(); else { drawPlus(); document.body.classList.add('adding'); }
   $(id).classList.add('open', 'thick'); $(id + '-btn').setAttribute('aria-expanded', 'true'); $('shade').hidden = false;
   if (id === 'plus' && !desk.matches) document.querySelector('#plus .menu button').focus({ preventScroll: true });
 }
@@ -4202,6 +4297,16 @@ document.addEventListener('click', e => {
   else if (d.block) { const i = Number(d.block); openBlock = openBlock === i ? null : i; layoutBlocks(); if (!desk.matches && openBlock !== null) window.scrollTo({ top: $('tax-top').offsetHeight - 66, behavior: calm.matches ? 'auto' : 'smooth' }); }
   else if (d.openJob) openSheet('job', d.openJob);
   else if (d.open) openSheet(d.open, d.id);
+  else if (d.copyPart) { if (copyOn.has(d.copyPart)) copyOn.delete(d.copyPart); else copyOn.add(d.copyPart); if (copyUndo) copyUndo.fresh = false; drawSheet(); document.querySelector(`[data-copy-part="${d.copyPart}"]`)?.focus({ preventScroll: true }); }
+  else if (b.id === 'copy-go') {
+    copyUndo = { year: state.year, data: JSON.stringify(state), fresh: true };
+    copyParts(lastYear(), state, [...copyOn]); unread = {}; what = {}; Object.keys(drafts).forEach(closeDraft);
+    update(); if (inExpert()) drawExpert(); drawSheet('copy-undo');
+  } else if (b.id === 'copy-undo') {
+    state = store.years[copyUndo.year] = JSON.parse(copyUndo.data); copyUndo = null; unread = {}; what = {};
+    update(); if (inExpert()) drawExpert(); drawSheet(); $('sheet-title').focus({ preventScroll: true });
+  }
+  else if (d.add === 'copy') openSheet('copy');
   else if (d.add === 'scan') openSheet('scan');
   else if (d.add === 'job') { if (isMarried()) openSheet('who'); else { const id = addPeriod('personA'); update(); openSheet('job', id); } }
   else if (d.add === 'move') { addAddress(); update(); openSheet('address'); }
@@ -4285,7 +4390,7 @@ findSample();
 
 // Puts a tax year on screen and redraws everything that depends on it
 function showYear(year) {
-  unread = {}; what = {}; openBlock = null; mark = null;
+  unread = {}; what = {}; openBlock = null; mark = null; copyOn = null;
   Object.keys(drafts).forEach(closeDraft); // open certificate panels belong to the year being left
   state = openYear(store, year);
   update(); if (inExpert()) drawExpert();

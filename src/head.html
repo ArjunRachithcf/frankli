@@ -85,7 +85,7 @@ button { border: 0; background: none; padding: 0; text-align: left; cursor: poin
 #lens { position: absolute; top: 4px; left: 0; height: calc(100% - 8px); border-radius: 26px; background: var(--lens); box-shadow: inset 0 1px 1px rgba(255,255,255,.7), 0 2px 8px rgba(70,0,10,.14); transition: left .52s var(--spring), width .52s var(--spring), transform .34s cubic-bezier(.34,1.5,.64,1); }
 #lens.moving { transform: scale(1.14, 1.16); }
 #plus { position: fixed; z-index: 21; right: 16px; bottom: calc(20px + var(--safe)); width: 60px; height: 60px; border-radius: 30px; overflow: hidden; transition: width .5s var(--spring), height .5s var(--spring); }
-#plus.open { width: 272px; height: 220px; }
+#plus.open { width: 272px; height: var(--ph, 220px); }
 #plus-btn { position: absolute; right: 0; bottom: 0; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; color: var(--red); transition: opacity .2s, visibility .2s; }
 #plus.open #plus-btn { opacity: 0; visibility: hidden; }
 #plus .menu { position: absolute; right: 0; bottom: 0; width: 272px; padding: 10px 24px; }
@@ -365,6 +365,7 @@ textarea { width: 100%; min-height: 180px; border: 0; border-radius: 16px; backg
 .stepper button { width: 64px; height: 64px; border-radius: 32px; background: var(--key); display: flex; align-items: center; justify-content: center; }
 .switch { width: 100%; min-height: 64px; border-top: 1px solid var(--rule); display: flex; align-items: center; font-size: 19px; font-weight: 600; } .switch > span { flex: 1; }
 .switch i { position: relative; width: 64px; height: 34px; border-radius: 17px; background: color-mix(in srgb, var(--ink) 24%, var(--bg)); transition: background .3s; } .switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 38px; height: 28px; border-radius: 14px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.22); transition: left .45s var(--spring); }
+.switch.small { font-size: 16px; padding: 10px 0; text-align: left; gap: 14px; } .switch.small b { display: block; font-weight: 600; } .switch.small small { display: block; margin-top: 3px; font-size: 13px; line-height: 17px; font-weight: 400; opacity: .72; } .switch.small i { flex: none; }
 .switch[aria-checked="true"] i { background: var(--act); } .switch[aria-checked="true"] i::after { left: 23px; }
 .mband { display: flex; gap: 3px; margin: 8px 0 14px; } .mband button { flex: 1; height: 56px; border-radius: 9px; background: var(--com); color: var(--on-com); font-size: 14px; font-weight: 600; text-align: center; transition: background .3s; } .mband .on { background: var(--act); color: #fff; }
 .jband { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; margin: 14px 0 6px; } .jband button { height: 60px; border-radius: 16px; background: var(--com); color: var(--on-com); padding: 0 12px; font-size: 14px; line-height: 17px; font-weight: 600; overflow: hidden; transition: background .3s; } .jband .on { background: var(--act); color: #fff; }
@@ -390,7 +391,7 @@ textarea { width: 100%; min-height: 180px; border: 0; border-radius: 16px; backg
   #year { left: 24px; height: 52px; --yw: 112px; } #year-btn { height: 52px; padding: 0 22px; font-size: 19px; }
   #set { right: 90px; width: 52px; height: 52px; } #set-btn { width: 52px; height: 52px; } #set.open { width: 320px; } #set .menu { top: 52px; width: 320px; } #set-title { line-height: 52px; font-size: 19px; } #year.open { width: 190px; } #year .menu { width: 190px; }
   #plus { top: 22px; bottom: auto; right: 24px; width: 52px; height: 52px; border-radius: 26px; } #plus-btn { top: 0; bottom: auto; width: 52px; height: 52px; }
-  #plus.open { width: 300px; height: 272px; } #plus.open #plus-btn { opacity: 1; visibility: visible; } #plus-btn svg { transition: transform .5s var(--spring); } #plus.open #plus-btn svg { transform: rotate(45deg); }
+  #plus.open { width: 300px; height: var(--ph, 272px); } #plus.open #plus-btn { opacity: 1; visibility: visible; } #plus-btn svg { transition: transform .5s var(--spring); } #plus.open #plus-btn svg { transform: rotate(45deg); }
   #plus .menu { top: 50px; bottom: auto; width: 300px; }
   #tabs { left: calc(50vw - 246px); top: 22px; bottom: auto; width: 492px; height: 52px; } #tabs button { font-size: 16px; } #tabs [data-view="year"] { display: none; }
   #tabs .d { display: inline; } #tabs .p { display: none; } #lens { background: var(--soft); }
@@ -508,7 +509,7 @@ textarea { width: 100%; min-height: 180px; border: 0; border-radius: 16px; backg
 </nav>
 <div class="glass" id="plus">
   <button type="button" id="plus-btn" aria-label="Add" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
-  <div class="menu"><button type="button" data-add="scan">Scan salary certificate</button><button type="button" data-add="job">Add a job change</button><button type="button" data-add="move">Add a move</button><button type="button" data-add="child">Add a child</button></div>
+  <div class="menu"><button type="button" data-add="copy" hidden></button><button type="button" data-add="scan">Scan salary certificate</button><button type="button" data-add="job">Add a job change</button><button type="button" data-add="move">Add a move</button><button type="button" data-add="child">Add a child</button></div>
 </div>
 <dialog id="sheet" class="glass thick" aria-labelledby="sheet-title">
   <div class="shead"><div><h2 id="sheet-title" tabindex="-1"></h2><p class="sub" id="sheet-sub"></p></div><button type="button" class="round press" data-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>

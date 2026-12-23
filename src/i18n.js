@@ -851,7 +851,22 @@ const WORDS = [["Tax","Impôt","Steuern"],
 ["{0} per child","{0} par enfant","{0} pro Kind"],
 ["Cantonal tax","Impôt cantonal","Kantonssteuer"],
 ["Canton and commune are an estimate.","Canton et commune : estimation.","Kanton und Gemeinde sind geschätzt."],
-["The tables for {0} are read only when Frankli runs on your own computer with its local server. The totals show federal tax only.","{0} : les tables ne sont lues que si Frankli tourne sur votre ordinateur avec son serveur local. Les totaux ne montrent que l’impôt fédéral.","{0}: Die Tabellen werden nur gelesen, wenn Frankli mit dem lokalen Server auf Ihrem Computer läuft. Die Totale zeigen nur die Bundessteuer."]];
+["The tables for {0} are read only when Frankli runs on your own computer with its local server. The totals show federal tax only.","{0} : les tables ne sont lues que si Frankli tourne sur votre ordinateur avec son serveur local. Les totaux ne montrent que l’impôt fédéral.","{0}: Die Tabellen werden nur gelesen, wenn Frankli mit dem lokalen Server auf Ihrem Computer läuft. Die Totale zeigen nur die Bundessteuer."],
+["Copy from {0}","Copier depuis {0}","Aus {0} übernehmen"],
+["Into {0}","Vers {0}","Nach {0}"],
+["Copy","Copier","Übernehmen"],
+["Values copied.","Valeurs copiées.","Werte übernommen."],
+["Undo the last copy","Annuler la dernière copie","Letzte Übernahme rückgängig machen"],
+["Whatever you switch on replaces the entry for {0}. Parts that are already the same are not listed.","Ce que vous activez remplace l’entrée de {0}. Les parties déjà identiques ne sont pas listées.","Was Sie einschalten, ersetzt den Eintrag für {0}. Bereits gleiche Teile sind nicht aufgeführt."],
+["Everything is already the same as in {0}.","Tout est déjà identique à {0}.","Alles ist schon gleich wie {0}."],
+["Take over costs, names or jobs from last year","Reprendre frais, noms ou emplois de l’année passée","Kosten, Namen oder Stellen vom Vorjahr übernehmen"],
+["Names, births and civil status","Noms, naissances et état civil","Namen, Geburten und Zivilstand"],
+["Health premiums and rent","Primes maladie et loyer","Krankenkassenprämien und Miete"],
+["Way to work, days and meals away","Trajet, jours et repas à l’extérieur","Arbeitsweg, Tage und auswärtige Mahlzeiten"],
+["The December job, for the whole year. Replaces all jobs","L’emploi de décembre, pour toute l’année. Remplace tous les emplois","Die Stelle vom Dezember, für das ganze Jahr. Ersetzt alle Stellen"],
+["The December address, for the whole year","L’adresse de décembre, pour toute l’année","Die Adresse vom Dezember, für das ganze Jahr"],
+["{0}: CHF {1}","{0} : CHF {1}","{0}: CHF {1}"],
+["now: CHF {0}","actuel : CHF {0}","jetzt: CHF {0}"]];
 // English texts that read badly with "You" as a name
 const PLAIN = [["Enter the year of birth of You: {0}", "Enter your year of birth: {0}"], ["Confirm You's employment dates{0}", "Confirm your employment dates{0}"], ["You is a church member. {0}", "You are a church member. {0}"],
   ["Pension of You, {0}", "Your pension, {0}"], ["Salary of You, {0}", "Your salary, {0}"], ["You: allowance amounts for {0} are not loaded. You is left out of the allowance calculation while living there.", "Allowance amounts for {0} are not loaded, so you are left out of the allowance calculation while living there."]];

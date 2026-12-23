@@ -103,6 +103,11 @@ function drawYearMenu() {
   $('year-menu').innerHTML = [...YEARS].sort((a, b) => b - a).map(y => `<button type="button" data-go-year="${y}" aria-pressed="${y === state.year}"><span>${y}</span>${y === state.year ? TICK : ''}</button>`).join('');
   $('year').style.setProperty('--yh', $('year-btn').offsetHeight + YEARS.length * 51 + 8 + 'px');
 }
+function drawPlus() {
+  const b = document.querySelector('[data-add="copy"]');
+  b.hidden = !lastYear(); b.textContent = `Copy from ${state.year - 1}`;
+  $('plus').style.setProperty('--ph', (desk.matches ? 272 : 220) + (b.hidden ? 0 : 50) + 'px');
+}
 function drawSettings() {
   $('set-menu').innerHTML = segment([['en', 'English'], ['fr', 'Fran\u00e7ais'], ['de', 'Deutsch']], ui.lang, 'data-lang', 'Language') + segment([['auto', 'Automatic'], ['light', 'Day'], ['dark', 'Night']], ui.theme, 'data-theme-set', 'Day or night') + `<button type="button" class="sw" role="switch" aria-checked="${ui.expert}" data-expert><span>Expert mode</span><i></i></button>` + '<button type="button" data-ask>Go through the questions</button><button type="button" data-open="data">Save or load your data</button><button type="button" data-open="sources">Where the numbers come from</button><button type="button" data-open="individual">Individual taxation from 2032</button>';
   $('set').style.setProperty('--sh', $('set-btn').offsetHeight + 116 + 5 * 51 + 6 + 'px');
@@ -115,7 +120,7 @@ function toggleMenu(id) {
   const open = !$(id).classList.contains('open');
   closeMenus();
   if (!open) return;
-  if (id === 'year') drawYearMenu(); else if (id === 'set') drawSettings(); else document.body.classList.add('adding');
+  if (id === 'year') drawYearMenu(); else if (id === 'set') drawSettings(); else { drawPlus(); document.body.classList.add('adding'); }
   $(id).classList.add('open', 'thick'); $(id + '-btn').setAttribute('aria-expanded', 'true'); $('shade').hidden = false;
   if (id === 'plus' && !desk.matches) document.querySelector('#plus .menu button').focus({ preventScroll: true });
 }
@@ -284,6 +289,16 @@ document.addEventListener('click', e => {
   else if (d.block) { const i = Number(d.block); openBlock = openBlock === i ? null : i; layoutBlocks(); if (!desk.matches && openBlock !== null) window.scrollTo({ top: $('tax-top').offsetHeight - 66, behavior: calm.matches ? 'auto' : 'smooth' }); }
   else if (d.openJob) openSheet('job', d.openJob);
   else if (d.open) openSheet(d.open, d.id);
+  else if (d.copyPart) { if (copyOn.has(d.copyPart)) copyOn.delete(d.copyPart); else copyOn.add(d.copyPart); if (copyUndo) copyUndo.fresh = false; drawSheet(); document.querySelector(`[data-copy-part="${d.copyPart}"]`)?.focus({ preventScroll: true }); }
+  else if (b.id === 'copy-go') {
+    copyUndo = { year: state.year, data: JSON.stringify(state), fresh: true };
+    copyParts(lastYear(), state, [...copyOn]); unread = {}; what = {}; Object.keys(drafts).forEach(closeDraft);
+    update(); if (inExpert()) drawExpert(); drawSheet('copy-undo');
+  } else if (b.id === 'copy-undo') {
+    state = store.years[copyUndo.year] = JSON.parse(copyUndo.data); copyUndo = null; unread = {}; what = {};
+    update(); if (inExpert()) drawExpert(); drawSheet(); $('sheet-title').focus({ preventScroll: true });
+  }
+  else if (d.add === 'copy') openSheet('copy');
   else if (d.add === 'scan') openSheet('scan');
   else if (d.add === 'job') { if (isMarried()) openSheet('who'); else { const id = addPeriod('personA'); update(); openSheet('job', id); } }
   else if (d.add === 'move') { addAddress(); update(); openSheet('address'); }
@@ -367,7 +382,7 @@ findSample();
 
 // Puts a tax year on screen and redraws everything that depends on it
 function showYear(year) {
-  unread = {}; what = {}; openBlock = null; mark = null;
+  unread = {}; what = {}; openBlock = null; mark = null; copyOn = null;
   Object.keys(drafts).forEach(closeDraft); // open certificate panels belong to the year being left
   state = openYear(store, year);
   update(); if (inExpert()) drawExpert();

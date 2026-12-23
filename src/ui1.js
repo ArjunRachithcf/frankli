@@ -155,7 +155,23 @@ const premiumFields = () => field('household', 'premiums', 'Health insurance pre
 const receivedField = () => field('household', 'allowanceOverride', 'Total actually received (optional)', { optional: true, hint: 'If filled, this replaces the calculated total, birth allowance included.' });
 const inExpert = () => document.body.dataset.view === 'expert';
 
+// Copying from the year before: what is switched on, and the year as it was, for one step back
+let copyOn = null, copyUndo = null;
+const COPY_TEXT = { people: ['Names, births and civil status', ''], premiums: ['Health premiums and rent', ''], care: ['Daycare', ''], travel: ['Commuting and meals', 'Way to work, days and meals away'], medical: ['Medical costs and donations', ''], pension: ['Pillar 3a and buy-ins', ''], wealth: ['Savings and wealth', ''], other: ['Training and other items', ''], jobs: ['Jobs', 'The December job, for the whole year. Replaces all jobs'], address: ['Where you lived', 'The December address, for the whole year'] };
+const copyTotal = { premiums: y => y.household.premiums + y.household.otherPremiums + y.household.rent - y.household.subsidies, care: y => sum(y.children, c => c.childcare), medical: y => y.household.medical + y.household.donations, pension: y => sum(y.persons, p => p.p3a + p.buyin), wealth: y => y.household.assets - y.household.debts, other: y => sum(y.persons, p => p.training + p.otherIncome + p.otherDed) };
+const lastYear = () => store.years[state.year - 1] || null;
+const copyChanges = () => Object.keys(COPY_PARTS).filter(k => !copySame(lastYear(), state, k));
+const copyNote = k => (copyTotal[k] && copyTotal[k](lastYear()) !== copyTotal[k](state) ? `<span>${state.year - 1}: CHF ${chf(copyTotal[k](lastYear()))}</span>, <span>now: CHF ${chf(copyTotal[k](state))}</span>` : COPY_TEXT[k][1]);
 const SHEET = {
+  copy() {
+    if (!lastYear()) return null;
+    const list = copyChanges(), before = state.year - 1;
+    if (!copyOn) copyOn = new Set(list.filter(k => k !== 'jobs' && k !== 'address')); // these two replace a whole list, so they start switched off
+    const on = list.filter(k => copyOn.has(k));
+    return { title: `Copy from ${before}`, sub: `Into ${state.year}`, body: (list.length ? `<p class="info">Whatever you switch on replaces the entry for ${state.year}. Parts that are already the same are not listed.</p>` : `<p class="info">Everything is already the same as in ${before}.</p>`)
+      + list.map(k => `<button type="button" class="switch small press" role="switch" aria-checked="${copyOn.has(k)}" data-copy-part="${k}"><span><b>${COPY_TEXT[k][0]}</b><small>${copyNote(k)}</small></span><i></i></button>`).join('')
+      + `<div class="actions">${on.length ? '<button type="button" class="main" id="copy-go">Copy</button>' : ''}${copyUndo?.year === state.year ? '<button type="button" id="copy-undo">Undo the last copy</button>' : ''}</div><p class="line" id="copy-msg" role="status">${copyUndo?.fresh ? 'Values copied.' : ''}</p>` };
+  },
   job(id) {
     const x = findObject(id), who = x && ownerOf(x);
     if (!who) return null;
@@ -270,6 +286,7 @@ let closing = 0;
 function openSheet(type, id) {
   const dlg = $('sheet');
   closeMenus(); clearTimeout(closing);
+  if (type === 'copy') { copyOn = null; if (copyUndo) copyUndo.fresh = false; }
   sheet = { type, id };
   $('sheet-body').innerHTML = '';
   drawSheet();

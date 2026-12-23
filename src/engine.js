@@ -1139,6 +1139,62 @@ const EXAMPLE_PENSION = { p1: 450, p2: 450, p3: 400 }; // the examples of the fi
 const EXAMPLE_FIELDS = ['personA.birthYear', 'personB.birthYear', 'p1.annual', 'p1.pension', 'p1.nbu', 'p2.annual', 'p2.pension', 'p2.nbu', 'p3.annual', 'p3.pension', 'p3.nbu',
   'c1.year', 'c1.month', 'c1.childcare', 'c2.year', 'c2.month', 'c2.childcare', 'household.premiums'];
 
+/* ---------- Copying from the year before ---------- */
+
+// What can be taken over, part by part. h: household fields, p: fields of each person, c: fields of each child.
+const COPY_PARTS = {
+  people: { h: ['civil', 'soloParent'], p: ['name', 'birthYear', 'church'], c: ['name', 'year', 'month', 'home', 'education'] },
+  premiums: { h: ['premiums', 'subsidies', 'otherPremiums', 'rent'] },
+  care: { c: ['childcare'] },
+  travel: { p: ['commuteMode', 'commute', 'commuteKm', 'commuteDays', 'mealDays', 'canteen'] },
+  medical: { h: ['medical', 'donations'] },
+  pension: { p: ['p3a', 'buyin'] },
+  wealth: { h: ['assets', 'debts', 'savingsInterest'] },
+  other: { p: ['training', 'otherIncome', 'otherDed'] },
+  jobs: {}, address: {}
+};
+const sameChild = (list, c) => list.find(x => x.id === c.id) || list.find(x => x.year === c.year && x.month === c.month);
+const decemberJobs = p => p.periods.filter(x => periodActive(x) && x.to === 12);
+// The rows a part consists of: [object in the old year, object in the new year, field names]. Children who are missing in the new year have no second object.
+function copyPairs(from, to, part) {
+  const { h = [], p = [], c = [] } = COPY_PARTS[part];
+  return [...(h.length ? [[from.household, to.household, h, 'household', 'household']] : []), ...(p.length ? from.persons.map((x, i) => [x, to.persons[i], p, x.id, to.persons[i].id]) : []),
+    ...(c.length ? from.children.map(x => { const y = sameChild(to.children, x); return [x, y || null, c, x.id, y?.id]; }) : [])];
+}
+const jobFacts = x => { const { id, from, to, label, bonus, otherContrib, rate, certificate, ...rest } = asEstimate(x); return JSON.stringify(rest); };
+// True when copying this part would change nothing
+function copySame(from, to, part) {
+  if (part === 'address') { const a = addressIn(from, 12), list = to.residence.periods; return list.every(x => x.canton === a.canton && communeName(x.canton, x.commune) === communeName(a.canton, a.commune)); }
+  if (part === 'jobs') return from.persons.every((p, i) => { const a = decemberJobs(p), b = to.persons[i].periods; return a.length === b.length && a.every((x, k) => b[k].from === 1 && b[k].to === 12 && jobFacts(x) === jobFacts(b[k])); });
+  return copyPairs(from, to, part).every(([a, b, fields]) => (b ? fields.every(f => a[f] === b[f]) : part !== 'people'));
+}
+// Copies the chosen parts into the later year. A value that was only an example stays marked as one.
+function copyParts(from, to, parts) {
+  const mark = (oldKey, newKey) => {
+    const example = (EXAMPLE_FIELDS.includes(oldKey) || from.examples[oldKey]) && !from.edited[oldKey];
+    if (example) { delete to.edited[newKey]; to.examples[newKey] = true; } else { to.edited[newKey] = true; delete to.examples[newKey]; }
+  };
+  for (const part of Object.keys(COPY_PARTS).filter(x => parts.includes(x))) {
+    for (const [a, b, fields, oldId, newId] of copyPairs(from, to, part)) {
+      if (b) fields.forEach(f => { if (a[f] === b[f] && !from.edited[`${oldId}.${f}`]) return; b[f] = a[f]; mark(`${oldId}.${f}`, `${newId}.${f}`); });
+      else if (part === 'people') { const id = 'c' + to.nextId++; to.children.push({ ...a, id }); ['year', 'month', 'childcare'].forEach(f => mark(`${oldId}.${f}`, `${id}.${f}`)); }
+    }
+    if (part === 'jobs') from.persons.forEach((p, i) => {
+      to.persons[i].periods = decemberJobs(p).map(x => {
+        const id = 'p' + to.nextId++, job = asEstimate(x);
+        ['annual', 'nbu', 'pension', 'canton'].forEach(f => mark(`${x.id}.${f}`, `${id}.${f}`)); if (x.certificate) { to.edited[id + '.annual'] = true; delete to.examples[id + '.annual']; }
+        return withRate({ ...job, id, from: 1, to: 12, bonus: 0, otherContrib: 0, rate: null, rateSource: hasFederalRate(job) ? 'auto' : 'user' }, PARAMS[to.year]);
+      });
+    });
+    if (part === 'address') {
+      const a = addressIn(from, 12), id = 'a' + to.nextId++, own = from.edited['residence.coef'];
+      to.residence.periods = [{ ...a, id, from: 1, to: 12 }];
+      for (const f of ['coef', 'index']) { delete to.edited['residence.' + f]; to.residence[f] = from.residence[f]; if (own && f === 'coef') to.edited['residence.coef'] = true; }
+      syncCoef(to);
+    }
+  }
+}
+
 // Rebuilds one clean tax year from saved or pasted data, and converts older formats (one address, monthly salaries). Unknown or invalid values fall back to defaults.
 function cleanState(raw, taxYear = 2026) {
   const base = defaultState();
