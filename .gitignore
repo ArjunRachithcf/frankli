@@ -1,0 +1,14 @@
+__pycache__/
+.DS_Store
+node_modules/
+# Your own saved data and tax papers never belong here
+/private/
+# Your copy of the federal tables
+/data/
+*.pdf
+*.tax
+*.json
+!src/reference/*.json
+# Test pictures
+*.png
+!/assets/*.png

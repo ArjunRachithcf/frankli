@@ -1,0 +1,44 @@
+name: Reference data
+on:
+  schedule:
+    - cron: '23 5 * * 1' # Mondays
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  rates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Stops with an error, and changes nothing, when the feed looks wrong
+      - run: node tools/update-rates.mjs
+      - run: sh build.sh
+      - name: Save the new rates if every test passed
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/reference/exchange-rates.json src/data.js index.html
+          git commit -m "Add the newest official exchange rates"
+          git push
+  reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Open or refresh one reminder for yearly numbers that are out
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: Yearly numbers to load
+        run: |
+          node tools/due.mjs > due.md
+          open=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ -s due.md ]; then
+            if [ -n "$open" ]; then gh issue edit "$open" --body-file due.md; else gh issue create --title "$TITLE" --body-file due.md; fi
+          elif [ -n "$open" ]; then gh issue close "$open" --comment "Everything is loaded."; fi

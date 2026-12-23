@@ -1,0 +1,12 @@
+# Second official or common name of a commune: official number | name
+2293 | Guin
+2196 | Freiburg
+2294 | Chevrilles
+2262 | Cormondes
+2138 | Bellegarde
+2265 | Chiètres
+2271 | Merlach
+2274 | Montilier
+2275 | Morat
+2299 | Planfayon
+2306 | Tavel

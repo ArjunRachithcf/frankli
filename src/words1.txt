@@ -1,0 +1,336 @@
+Tax | Impôt | Steuern
+Year | Année | Jahr
+Deduct | Déduire | Abzüge
+Return | Déclarer | Formular
+Tax and year | Impôt et année | Steuern und Jahr
+Deductions | Déductions | Abzüge
+Tax return | Déclaration | Steuererklärung
+Sections | Rubriques | Bereiche
+Add | Ajouter | Hinzufügen
+Close | Fermer | Schliessen
+Done | Terminé | Fertig
+Back | Retour | Zurück
+Skip | Passer | Überspringen
+Next | Suivant | Weiter
+{0} of 5 | {0} sur 5 | {0} von 5
+Work it out | Calculer | Berechnen
+See how it adds up | Voir le détail | Zur Aufteilung
+Choose a year | Choisir l’année | Jahr wählen
+Go through the questions | Reprendre les questions | Fragen neu durchgehen
+Save or load your data | Sauvegarder ou charger | Daten sichern oder laden
+Where the numbers come from | Sources des chiffres | Woher die Zahlen kommen
+Individual taxation from 2032 | Imposition individuelle dès 2032 | Individualbesteuerung ab 2032
+Scan salary certificate | Scanner un certificat | Lohnausweis scannen
+Add a job change | Changement d’emploi | Stellenwechsel erfassen
+Add a job | Ajouter un emploi | Stelle erfassen
+Add a move | Ajouter un déménagement | Umzug erfassen
+Add a child | Ajouter un enfant | Kind erfassen
+Your tax for {0}, in francs | Votre impôt {0}, en francs | Ihre Steuern {0}, in Franken
+Your tax for {0} | Votre impôt {0} | Ihre Steuern {0}
+Your federal tax for {0}, in francs | Votre impôt fédéral {0}, en francs | Ihre Bundessteuer {0}, in Franken
+Your Fribourg tax for {0}, in francs | Votre impôt fribourgeois {0}, en francs | Ihre Freiburger Steuern {0}, in Franken
+{0}% of your family’s income | {0} % du revenu de la famille | {0} % des Familieneinkommens
+{0}% of your income | {0} % de votre revenu | {0} % Ihres Einkommens
+Not available yet | Pas encore disponible | Noch nicht verfügbar
+Not available yet for {0} | Pas encore disponible pour {0} | Noch nicht verfügbar: {0}
+Not available yet for single people in {0} | Pas encore disponible pour les personnes seules en {0} | Für Alleinstehende {0} noch nicht verfügbar
+One example value is still in use. | Une valeur d’exemple est encore utilisée. | Ein Beispielwert ist noch drin.
+{0} example values are still in use. | {0} valeurs d’exemple sont encore utilisées. | {0} Beispielwerte sind noch drin.
+Enter yours | Saisir les vôtres | Eigene eingeben
+Copied from {0}. Check every entry. | Copié de {0}. Vérifiez chaque saisie. | Aus {0} kopiert. Prüfen Sie jeden Eintrag.
+Done checking | Vérifié | Geprüft
+Federal | Confédération | Bund
+Canton | Canton | Kanton
+Canton of {0} | Canton de {0} | Kanton {0}
+Commune of {0} | Commune de {0} | Gemeinde {0}
+commune | votre commune | Ihre Gemeinde
+Taxable income | Revenu imposable | Steuerbares Einkommen
+Tax on that | Impôt correspondant | Steuer darauf
+One child | Un enfant | Ein Kind
+{0} children | {0} enfants | {0} Kinder
+Rate for half of it | Taux pour la moitié | Satz für die Hälfte
+Rate | Taux | Satz
+Base tax | Impôt de base | Einfache Steuer
+The canton takes | Part du canton | Anteil Kanton
+{0} takes | Part de {0} | Anteil {0}
+Wealth tax | Impôt sur la fortune | Vermögenssteuer
+Your year | Votre année | Ihr Jahr
+born | : naissance | geboren
+You | Vous | Sie
+Partner | Conjoint·e | Partner/in
+Household | Ménage | Haushalt
+Married | Mariés | Verheiratet
+Single | Seul·e | Allein
+On my own | Sans conjoint·e | Alleinstehend
+Where you lived | Vos adresses | Ihre Adressen
+Child | Enfant | Kind
+Child {0} | Enfant {0} | Kind {0}
+Older child | Premier enfant | Älteres Kind
+Baby | Bébé | Baby
+Born in {0} | Naissance : {0} | Geboren im {0}
+Family allowances | Allocations familiales | Familienzulagen
+Worked out month by month | Calculées mois par mois | Monat für Monat berechnet
+As you received them | Selon vos indications | Wie von Ihnen erhalten
+Pay month by month | Salaire mois par mois | Lohn Monat für Monat
+After social contributions and pension | Après cotisations sociales et LPP | Nach Sozialabgaben und BVG
+From gross to taxable income | Du brut au revenu imposable | Vom Brutto zum steuerbaren Einkommen
+Every deduction, federal and cantonal | Chaque déduction, fédérale et cantonale | Jeder Abzug, Bund und Kanton
+For information only. This is not tax advice, and the official assessment prevails. Church tax is not included. Your entries stay in this browser. A salary certificate you upload is sent to Claude to be read; the page does not keep the file. | À titre d’information. Ceci n’est pas un conseil fiscal ; la taxation officielle fait foi. L’impôt ecclésiastique n’est pas compris. Vos saisies restent dans ce navigateur. Un certificat de salaire envoyé est lu par Claude ; la page ne conserve pas le fichier. | Nur zur Information. Dies ist keine Steuerberatung; massgebend ist die amtliche Veranlagung. Die Kirchensteuer ist nicht enthalten. Ihre Eingaben bleiben in diesem Browser. Ein hochgeladener Lohnausweis wird von Claude gelesen; die Seite behält die Datei nicht.
+Pillar 3a for | Pilier 3a de | Säule 3a von
+Pillar 3a could save you | Le pilier 3a pourrait économiser | Die Säule 3a könnte Ihnen sparen
+Pillar 3a would have saved you | Le pilier 3a aurait économisé | Die Säule 3a hätte Ihnen erspart
+Pillar 3a saves you | Le pilier 3a économise | Die Säule 3a spart Ihnen
+if CHF {0} is paid in for {1} | si CHF {0} sont versés pour {1} | wenn CHF {0} für {1} einbezahlt werden
+with CHF {0} paid in for {1} | avec CHF {0} versés pour {1} | mit CHF {0} einbezahlt für {1}
+CHF {0} paid in for {1} | CHF {0} versés pour {1} | CHF {0} einbezahlt für {1}
+The limit is CHF {0}. | Le maximum est de CHF {0}. | Das Maximum ist CHF {0}.
+Needs earned income in the year. | Il faut un revenu d’activité dans l’année. | Setzt Erwerbseinkommen im Jahr voraus.
+Amount paid into pillar 3a | Montant versé au pilier 3a | Einzahlung in die Säule 3a
+Count it in my tax | Compter dans mon impôt | In meine Steuern einrechnen
+Counted. Take it out again | Compté. Retirer | Eingerechnet. Entfernen
+Daycare | Crèche | Kita
+Health insurance | Assurance-maladie | Krankenkasse
+Commuting and meals | Trajets et repas | Arbeitsweg und Verpflegung
+Work costs | Frais professionnels | Berufskosten
+Pillar 3a and buy-ins | Pilier 3a et rachats | Säule 3a und Einkäufe
+Medical costs and donations | Frais médicaux et dons | Arztkosten und Spenden
+Savings and wealth | Épargne et fortune | Erspartes und Vermögen
+Training and other items | Formation et autres | Weiterbildung und Weiteres
+Nothing entered yet | Rien de saisi | Noch nichts erfasst
+Entered, but it changes nothing | Saisi, mais sans effet | Erfasst, aber ohne Wirkung
+Lowers your tax by CHF {0} | Réduit l’impôt de CHF {0} | Senkt die Steuern um CHF {0}
+Flat amount in Fribourg | Forfait fribourgeois | Pauschale in Freiburg
+Premiums paid, up to the maximum | Primes payées, jusqu’au maximum | Bezahlte Prämien, bis zum Maximum
+A share of net salary, automatic | Part du salaire net, automatique | Anteil vom Nettolohn, automatisch
+On 31 December | Au 31 décembre | Am 31. Dezember
+On 31 December {0} | Au 31 décembre {0} | Am 31. Dezember {0}
+Your tax return | Votre déclaration | Steuererklärung
+To check | À vérifier | Zu prüfen
+By code | Par code | Nach Code
+{0} of {1} checked | {0} sur {1} vérifiés | {0} von {1} geprüft
+Nothing to check | Rien à vérifier | Nichts zu prüfen
+Tap a line once you have entered it in FriTax. | Touchez une ligne une fois reportée dans FriTax. | Zeile antippen, sobald sie in FriTax steht.
+The lines of the return are ready for the canton of Fribourg with one address there on 31 December. | Les lignes de la déclaration sont prêtes pour le canton de Fribourg, avec une adresse au 31 décembre. | Die Zeilen der Steuererklärung gibt es für den Kanton Freiburg, mit Wohnsitz dort am 31. Dezember.
+Net salary, main job | Salaire net, activité principale | Nettolohn, Haupterwerb
+Allowances not paid by the employer | Allocations non versées par l’employeur | Zulagen, nicht vom Arbeitgeber
+Commuting | Trajets | Arbeitsweg
+Meals away from home | Repas hors du domicile | Auswärtige Verpflegung
+Other professional costs | Autres frais professionnels | Übrige Berufskosten
+Two-earner deduction | Double activité des conjoints | Zweiverdienerabzug
+Accounts and securities, income | Comptes et titres, revenu | Konten und Wertschriften, Ertrag
+Accounts and securities, wealth at 31 December | Comptes et titres, fortune au 31 décembre | Konten und Wertschriften, Vermögen am 31. Dezember
+Other income | Autres revenus | Übrige Einkünfte
+Health insurance, flat amount less premium reduction | Assurance-maladie, forfait moins la réduction de prime | Krankenkasse, Pauschale minus Prämienverbilligung
+Other insurance premiums | Autres primes d’assurance | Übrige Versicherungsprämien
+Pillar 3a | Pilier 3a | Säule 3a
+Pension buy-in paid privately | Rachat LPP payé à titre privé | Privat bezahlter BVG-Einkauf
+Deduction for interest on savings | Déduction sur les intérêts d’épargne | Abzug für Sparzinsen
+Childcare | Frais de garde | Kinderbetreuung
+Training and further education | Formation et perfectionnement | Aus- und Weiterbildung
+Net income | Revenu net | Nettoeinkommen
+Medical costs | Frais médicaux | Krankheitskosten
+Donations | Dons | Spenden
+Children | Enfants | Kinder
+Deduction on wealth | Déduction sur la fortune | Vermögensabzug
+Who lives with you? | Qui vit avec vous ? | Wer lebt mit Ihnen?
+One child fewer | Un enfant de moins | Ein Kind weniger
+One child more | Un enfant de plus | Ein Kind mehr
+Do you live alone with your children and pay most of their costs? | Vivez-vous seul·e avec vos enfants, en payant l’essentiel de leur entretien ? | Leben Sie allein mit Ihren Kindern und tragen den Hauptteil der Kosten?
+Where do you live in {0}? | Où habitez‑vous en {0} ? | Wo wohnen Sie {0}?
+Where did you live in {0}? | Où habitiez‑vous en {0} ? | Wo haben Sie {0} gewohnt?
+Commune | Commune | Gemeinde
+Place | Lieu | Ort
+I moved during the year | J’ai déménagé cette année-là | Ich bin umgezogen
+New commune | Nouvelle commune | Neue Gemeinde
+New canton | Nouveau canton | Neuer Kanton
+Type its name | Saisir son nom | Name eingeben
+First month at the new address: {0} | Premier mois à la nouvelle adresse : {0} | Erster Monat am neuen Ort: {0}
+You have more than two addresses. Edit the others under Where you lived. | Vous avez plus de deux adresses. Modifiez les autres sous Vos adresses. | Sie haben mehr als zwei Adressen. Die übrigen ändern Sie unter Ihre Adressen.
+Who pays your salaries? | Qui verse vos salaires ? | Wer zahlt Ihre Löhne?
+Who pays your salary? | Qui verse votre salaire ? | Wer zahlt Ihren Lohn?
+Salary of | Salaire de | Lohn von
+A Swiss employer | Un employeur suisse | Ein Arbeitgeber in der Schweiz
+Contributions are split in half | Les cotisations sont partagées | Beiträge je zur Hälfte
+An EOR in Switzerland | Un EOR en Suisse | Ein EOR in der Schweiz
+It employs you for a company abroad | Il vous emploie pour une société étrangère | Stellt Sie für eine Firma im Ausland an
+An employer in the EU or EFTA | Un employeur dans l’UE ou l’AELE | Ein Arbeitgeber in der EU oder EFTA
+You pay the contributions yourself | Vous versez vous-même les cotisations | Sie zahlen die Beiträge selbst
+An employer elsewhere | Un employeur ailleurs | Ein Arbeitgeber anderswo
+You pay the contributions yourself (ANobAG) | Vous versez vous-même les cotisations (ANobAG) | Sie zahlen die Beiträge selbst (ANobAG)
+Nobody, not employed | Personne, sans emploi | Niemand, nicht angestellt
+When were your children born? | Quand vos enfants sont‑ils nés ? | Wann sind Ihre Kinder geboren?
+Daycare paid in {0} | Crèche payée en {0} | Kita bezahlt {0}
+What did you pay for this year? | Qu’avez‑vous payé cette année ? | Was haben Sie dieses Jahr bezahlt?
+What did you pay for in {0}? | Qu’avez‑vous payé en {0} ? | Was haben Sie {0} bezahlt?
+Medical bills | Frais médicaux | Arztkosten
+Training | Formation | Weiterbildung
+Pillar 3a, | Pilier 3a, | Säule 3a,
+Training, | Formation, | Weiterbildung,
+francs, still with some example values | francs, avec encore des valeurs d’exemple | Franken, noch mit Beispielwerten
+francs, from what you entered | francs, d’après vos indications | Franken, nach Ihren Angaben
+Yes | Oui | Ja
+No | Non | Nein
+Example | Exemple | Beispiel
+Provisional | Provisoire | Provisorisch
+Verified | Vérifié | Verifiziert
+Checked | Contrôlé | Geprüft
+To confirm | À confirmer | Zu bestätigen
+Swiss employer | Employeur suisse | Schweizer Arbeitgeber
+German employer | Employeur allemand | Deutscher Arbeitgeber
+EU/EFTA employer | Employeur UE/AELE | EU/EFTA-Arbeitgeber
+Employer abroad | Employeur à l’étranger | Arbeitgeber im Ausland
+Not employed | Sans emploi | Nicht angestellt
+Check the months | Vérifier les mois | Monate prüfen
+Yearly gross salary, | Salaire brut annuel, | Brutto-Jahreslohn,
+Yearly salary in CHF, from the certificate | Salaire annuel en CHF, selon le certificat | Jahreslohn in CHF, aus dem Lohnausweis
+Salary currency | Monnaie du salaire | Lohnwährung
+Other | Autre | Andere
+other currency | autre monnaie | andere Währung
+other currency {0} | autre monnaie {0} | andere Währung {0}
+Currency code, 3 letters | Code de la monnaie, 3 lettres | Währungscode, 3 Buchstaben
+CHF for 1 | CHF pour 1 | CHF für 1
+Use the federal rate | Utiliser le cours fédéral | Bundeskurs verwenden
+{0} of 12 months: CHF {1} | {0} mois sur 12 : CHF {1} | {0} von 12 Monaten: CHF {1}
+× {0} = CHF {1} a year | × {0} = CHF {1} par an | × {0} = CHF {1} pro Jahr
+The job ends before it starts. Correct the months. | L’emploi se termine avant de commencer. Corrigez les mois. | Die Stelle endet, bevor sie beginnt. Korrigieren Sie die Monate.
+No exchange rate yet, so it counts as CHF 0. | Pas encore de taux de change : compté CHF 0. | Noch kein Wechselkurs, zählt daher als CHF 0.
+Who pays it? | Qui le verse ? | Wer zahlt ihn?
+Employee of Swiss employer | Un employeur suisse | Schweizer Arbeitgeber
+EOR (Swiss payroll employer) | EOR (employeur suisse de portage) | EOR (Schweizer Payroll-Arbeitgeber)
+EU/EFTA employer, self-paid contributions (Art. 21 agreement, "EU-ANobAG") | Employeur UE/AELE, cotisations payées soi-même (art. 21, « ANobAG UE ») | EU/EFTA-Arbeitgeber, Beiträge selbst bezahlt (Art. 21, «EU-ANobAG»)
+Non-EU employer, ANobAG | Employeur hors UE, ANobAG | Arbeitgeber ausserhalb der EU, ANobAG
+From | De | Von
+To the end of | À fin | Bis Ende
+{0} also runs in {1}. Both salaries are counted. | {0} court aussi en {1}. Les deux salaires sont comptés. | {0} läuft auch im {1}. Beide Löhne zählen.
+End it in {0} | Le terminer en {0} | Im {0} beenden
+With an EU/EFTA employer the employer stays liable under Swiss law; pension fund (BVG) and accident insurance are normally required. | Avec un employeur UE/AELE, l’employeur reste responsable selon le droit suisse ; LPP et assurance-accidents sont en principe obligatoires. | Bei einem EU/EFTA-Arbeitgeber haftet dieser weiterhin nach Schweizer Recht; BVG und Unfallversicherung sind in der Regel Pflicht.
+Bonus or one-off payments, | Bonus ou versements uniques, | Bonus oder einmalige Zahlungen,
+Counted in full, in the last month of the job. | Compté en entier, au dernier mois de l’emploi. | Zählt voll, im letzten Monat der Stelle.
+Does the employer add its half of the contributions to the salary? | L’employeur ajoute-t-il sa moitié des cotisations au salaire ? | Zahlt der Arbeitgeber seine Hälfte der Beiträge zusätzlich zum Lohn?
+Pension fund | Caisse de pension | Pensionskasse
+Insurance and allowance office | Assurances et caisse d’allocations | Versicherungen und Familienausgleichskasse
+In a pension fund (BVG/LPP)? | Affilié·e à une caisse de pension (LPP) ? | In einer Pensionskasse (BVG)?
+How is the pension contribution set? | Comment la cotisation LPP est-elle fixée ? | Wie wird der BVG-Beitrag bestimmt?
+Estimate: legal minimum (BVG/LPP) | Estimation : minimum légal (LPP) | Schätzung: gesetzliches Minimum (BVG)
+Estimate: EPFL / ETH Domain standard plan (PUBLICA) | Estimation : plan standard EPFL / domaine des EPF (PUBLICA) | Schätzung: Standardplan EPFL / ETH-Bereich (PUBLICA)
+Percentages from my pension certificate | Pourcentages de mon certificat de prévoyance | Prozentsätze aus meinem Vorsorgeausweis
+Amount from my payslip | Montant de ma fiche de salaire | Betrag aus meiner Lohnabrechnung
+Your pension contribution per month, CHF | Votre cotisation LPP par mois, CHF | Ihr BVG-Beitrag pro Monat, CHF
+Workload, % | Taux d’occupation, % | Pensum, %
+Your contribution, % of insured salary | Votre cotisation, % du salaire assuré | Ihr Beitrag, % des versicherten Lohns
+Insured salary per year (CHF) | Salaire assuré par an (CHF) | Versicherter Jahreslohn (CHF)
+Additional contribution, CHF per month | Cotisation supplémentaire, CHF par mois | Zusätzlicher Beitrag, CHF pro Monat
+Risk cover, admin costs or a higher plan. | Risques, frais de gestion ou plan supérieur. | Risikobeitrag, Verwaltungskosten oder höherer Plan.
+The legal minimum covers savings only. Risk and admin costs come on top, and many plans insure more. | Le minimum légal ne couvre que l’épargne. Les risques et les frais s’y ajoutent, et beaucoup de plans assurent davantage. | Das gesetzliche Minimum umfasst nur das Sparen. Risiko und Verwaltung kommen dazu, und viele Pläne versichern mehr.
+Your payslip or pension certificate shows the exact amount. Use it if you have it. | La fiche de salaire ou le certificat de prévoyance donne le montant exact. Utilisez-le si vous l’avez. | Lohnabrechnung oder Vorsorgeausweis zeigen den genauen Betrag. Nehmen Sie ihn, falls vorhanden.
+Insured salary {0} × {1}% = CHF {2} a month, your share. | Salaire assuré {0} × {1} % = CHF {2} par mois, votre part. | Versicherter Lohn {0} × {1} % = CHF {2} pro Monat, Ihr Anteil.
+Insured salary {0} × {1}% = CHF {2} a month, both halves. | Salaire assuré {0} × {1} % = CHF {2} par mois, les deux moitiés. | Versicherter Lohn {0} × {1} % = CHF {2} pro Monat, beide Hälften.
+With the additional contribution: CHF {0} a month. | Avec la cotisation supplémentaire : CHF {0} par mois. | Mit dem zusätzlichen Beitrag: CHF {0} pro Monat.
+Enter the exchange rate first. | Saisissez d’abord le taux de change. | Geben Sie zuerst den Wechselkurs ein.
+Below the BVG entry threshold. | Sous le seuil d’entrée LPP. | Unter der BVG-Eintrittsschwelle.
+Under 25 only risk cover is insured; enter it as an additional contribution. | Avant 25 ans, seuls les risques sont assurés ; saisissez-les comme cotisation supplémentaire. | Unter 25 ist nur das Risiko versichert; erfassen Sie es als zusätzlichen Beitrag.
+The age credits end at 65. Take the contribution from your payslip. | Les bonifications s’arrêtent à 65 ans. Reprenez la cotisation de la fiche de salaire. | Die Altersgutschriften enden mit 65. Nehmen Sie den Beitrag aus der Lohnabrechnung.
+Enter the workload. | Saisissez le taux d’occupation. | Geben Sie das Pensum ein.
+The plan has no savings contribution after 70. Take the amount from your payslip. | Le plan n’a pas de cotisation d’épargne après 70 ans. Reprenez le montant de la fiche de salaire. | Der Plan kennt nach 70 keine Sparbeiträge. Nehmen Sie den Betrag aus der Lohnabrechnung.
+Enter both figures from your pension certificate. Until then only the additional contribution counts. | Saisissez les deux chiffres du certificat de prévoyance. D’ici là, seule la cotisation supplémentaire compte. | Geben Sie beide Werte aus dem Vorsorgeausweis ein. Bis dahin zählt nur der zusätzliche Beitrag.
+Accident insurance (NBU), % | Assurance-accidents (AANP), % | Unfallversicherung (NBU), %
+Daily sickness insurance (KTG), % | Indemnités journalières maladie, % | Krankentaggeld (KTG), %
+Other contributions you paid and did not get back (FAK, admin costs) | Autres cotisations payées et non remboursées (CAF, frais) | Andere selbst bezahlte, nicht erstattete Beiträge (FAK, Verwaltung)
+Total for this job. | Total pour cet emploi. | Total für diese Stelle.
+Canton paying the family allowance | Canton versant l’allocation familiale | Kanton, der die Familienzulage zahlt
+Canton of residence | Canton de domicile | Wohnkanton
+None | Aucun | Keiner
+Self-paid contributions normally go through the compensation office where you live. | Les cotisations payées soi-même passent en principe par la caisse de votre domicile. | Selbst bezahlte Beiträge laufen in der Regel über die Ausgleichskasse am Wohnort.
+Usually the canton where the employer is registered. | En général le canton du siège de l’employeur. | Meist der Kanton, in dem der Arbeitgeber eingetragen ist.
+Name or remove this job | Nommer ou supprimer cet emploi | Stelle benennen oder entfernen
+Short name | Nom court | Kurzname
+Remove this job | Supprimer cet emploi | Stelle entfernen
+Average of the federal monthly rates for {0}. Replace it with the rate your salary was actually converted at, or with the federal annual average when it is published in January 2027. | Moyenne des cours mensuels fédéraux, {0}. Remplacez-la par le taux réellement appliqué à votre salaire, ou par la moyenne annuelle fédérale publiée en janvier 2027. | Durchschnitt der Monatskurse des Bundes, {0}. Ersetzen Sie ihn durch den Kurs, zu dem Ihr Lohn umgerechnet wurde, oder durch den Jahresdurchschnitt des Bundes, der im Januar 2027 erscheint.
+Federal annual average rate {0}. | Cours moyen annuel fédéral {0}. | Jahresdurchschnittskurs des Bundes {0}.
+Use the federal tax office’s average annual rate, or the rate at which your salary was actually converted. The tax office may apply its own rate. | Utilisez le cours moyen annuel de l’AFC ou le taux réellement appliqué à votre salaire. L’office des impôts peut appliquer son propre taux. | Verwenden Sie den Jahresdurchschnittskurs der ESTV oder den Kurs, zu dem Ihr Lohn umgerechnet wurde. Das Steueramt kann einen eigenen Kurs anwenden.
+Civil status on 31 December | État civil au 31 décembre | Zivilstand am 31. Dezember
+Single: only your own income is calculated. An unmarried partner files a separate return. | Sans conjoint·e : seul votre revenu est calculé. En concubinage, chacun remplit sa déclaration. | Alleinstehend: Nur Ihr eigenes Einkommen wird berechnet. Im Konkubinat reicht jede Person eine eigene Erklärung ein.
+Your name | Votre nom | Ihr Name
+Name of your partner | Nom du conjoint ou de la conjointe | Name der Partnerin oder des Partners
+Year of birth | Année de naissance | Geburtsjahr
+Church member? | Membre d’une Église ? | Kirchenmitglied?
+Church tax not yet included. | L’impôt ecclésiastique n’est pas encore compris. | Die Kirchensteuer ist noch nicht enthalten.
+Your address in December decides the tax. The months decide which canton counts for the family allowances. | L’adresse de décembre détermine l’impôt. Les mois déterminent le canton pour les allocations familiales. | Die Adresse im Dezember bestimmt die Steuern. Die Monate bestimmen den Kanton für die Familienzulagen.
+Address {0} | Adresse {0} | Adresse {0}
+Remove | Supprimer | Entfernen
+Communal coefficient on 31 December, % of base tax | Coefficient communal au 31 décembre, % de l’impôt de base | Steuerfuss der Gemeinde am 31. Dezember, % der einfachen Steuer
+Months abroad are not modelled: the tax shown treats the whole year as lived in Switzerland. | Les mois à l’étranger ne sont pas pris en compte : l’impôt suppose toute l’année en Suisse. | Monate im Ausland werden nicht abgebildet: Die Steuer geht von einem ganzen Jahr in der Schweiz aus.
+The canton where you live on 31 December taxes the whole year. | Le canton de domicile au 31 décembre impose toute l’année. | Der Wohnkanton am 31. Dezember besteuert das ganze Jahr.
+Name | Nom | Name
+Birth month | Mois de naissance | Geburtsmonat
+Birth year | Année de naissance | Geburtsjahr
+Not yet born in {0}, so left out for this year. | Pas encore né·e en {0}, donc pas compté pour cette année. | {0} noch nicht geboren, zählt für dieses Jahr nicht.
+Lives in your household? | Vit dans votre ménage ? | Lebt in Ihrem Haushalt?
+Childcare cost in {0} | Frais de garde en {0} | Betreuungskosten {0}
+Paid to a creche or carer, after subsidies, without meals. | Payés à une crèche ou à une personne, après subventions, sans les repas. | An Kita oder Betreuungsperson bezahlt, nach Subventionen, ohne Mahlzeiten.
+If 18 or over on 31 December: still in education? | Si 18 ans ou plus au 31 décembre : encore en formation ? | Falls 18 oder älter am 31. Dezember: noch in Ausbildung?
+Who took maternity leave? | Qui a pris le congé maternité ? | Wer hatte Mutterschaftsurlaub?
+Nobody in this household | Personne dans ce ménage | Niemand in diesem Haushalt
+Not answered yet | Pas encore répondu | Noch nicht beantwortet
+Did full salary continue during the leave? | Le salaire complet a-t-il continué pendant le congé ? | Lief der volle Lohn während des Urlaubs weiter?
+Remove this child | Supprimer cet enfant | Kind entfernen
+No children entered. | Aucun enfant saisi. | Keine Kinder erfasst.
+Fribourg counts a flat amount per person and takes off your premium reduction. The federal tax counts the premiums you paid, up to a maximum. | Fribourg compte un forfait par personne et en retire votre réduction de prime. L’impôt fédéral compte les primes payées, jusqu’à un maximum. | Freiburg rechnet eine Pauschale pro Person und zieht Ihre Prämienverbilligung ab. Der Bund zählt die bezahlten Prämien bis zu einem Maximum.
+Health insurance premiums paid | Primes d’assurance-maladie payées | Bezahlte Krankenkassenprämien
+Premium reduction received | Réduction de prime reçue | Erhaltene Prämienverbilligung
+From the canton (ECAS in Fribourg). | Du canton (ECAS à Fribourg). | Vom Kanton (KSVA in Freiburg).
+Life insurance (3b), daily sickness. | Assurance-vie (3b), indemnités journalières. | Lebensversicherung (3b), Krankentaggeld.
+How do you commute? | Comment allez-vous au travail ? | Wie kommen Sie zur Arbeit?
+Public transport or actual cost | Transports publics ou frais effectifs | ÖV oder effektive Kosten
+Car | Voiture | Auto
+Motorcycle | Moto | Motorrad
+Bicycle or moped | Vélo ou cyclomoteur | Velo oder Mofa
+Commuting cost for the year | Frais de trajet pour l’année | Fahrkosten für das Jahr
+Your travel pass or tickets. 0 if you work from home. | Abonnement ou billets. 0 en télétravail. | Abo oder Billette. 0 bei Homeoffice.
+Distance one way, km | Distance aller, km | Weg pro Strecke, km
+Counts from 1.5 km. | Compte dès 1,5 km. | Zählt ab 1,5 km.
+Days travelled | Jours de trajet | Tage mit Arbeitsweg
+220 is a full year. Leave out home-office days. | 220 pour une année entière. Sans les jours de télétravail. | 220 sind ein volles Jahr. Ohne Homeoffice-Tage.
+A car or motorcycle counts only if public transport is missing or unreasonable. Otherwise choose public transport and enter what it would cost. | La voiture ou la moto ne compte que si les transports publics manquent ou ne sont pas raisonnables. Sinon, choisissez les transports publics et leur coût. | Auto oder Motorrad zählt nur, wenn der ÖV fehlt oder unzumutbar ist. Wählen Sie sonst ÖV und geben Sie dessen Kosten ein.
+Work days with meals away | Jours de travail avec repas à l’extérieur | Arbeitstage mit auswärtigem Essen
+Not on home-office days. | Pas les jours de télétravail. | Nicht an Homeoffice-Tagen.
+Canteen or meals subsidised? | Cantine ou repas subventionnés ? | Kantine oder verbilligtes Essen?
+Yes halves the amount per day. | Oui réduit de moitié le montant par jour. | Ja halbiert den Betrag pro Tag.
+Medical and dental costs paid | Frais médicaux et dentaires payés | Bezahlte Arzt- und Zahnarztkosten
+Not refunded. Only the part above 5% of net income counts. | Non remboursés. Seule compte la part au-delà de 5 % du revenu net. | Nicht erstattet. Nur der Teil über 5 % des Nettoeinkommens zählt.
+To recognised charities, from CHF 100. | À des organisations reconnues, dès CHF 100. | An anerkannte Organisationen, ab CHF 100.
+Pillar 3a paid in | Versé au pilier 3a | In die Säule 3a einbezahlt
+CHF {0} is already counted from your salary certificate (field 10.2). Do not enter it again. | CHF {0} déjà repris de votre certificat de salaire (chiffre 10.2). Ne le saisissez pas une seconde fois. | CHF {0} sind bereits aus Ihrem Lohnausweis übernommen (Ziffer 10.2). Nicht nochmals erfassen.
+Accounts, securities, other assets | Comptes, titres, autres avoirs | Konten, Wertschriften, übriges Vermögen
+Not pension fund or pillar 3a. | Sans la caisse de pension ni le pilier 3a. | Ohne Pensionskasse und Säule 3a.
+Debts | Dettes | Schulden
+Interest on savings | Intérêts d’épargne | Sparzinsen
+Before withholding tax. | Avant impôt anticipé. | Vor Verrechnungssteuer.
+Training costs you paid | Frais de formation payés | Bezahlte Weiterbildungskosten
+Further education, not first training. | Perfectionnement, pas la première formation. | Weiterbildung, nicht Erstausbildung.
+Other taxable income | Autres revenus imposables | Übriges steuerbares Einkommen
+Such as EO allowances paid to you. | Par ex. APG versées directement. | Zum Beispiel direkt ausbezahlte EO.
+Other deductions | Autres déductions | Übrige Abzüge
+Such as debt interest. | Par ex. intérêts de dettes. | Zum Beispiel Schuldzinsen.
+Whose job changes? | Pour qui l’emploi change-t-il ? | Wessen Stelle wechselt?
+Which job is it for? | Pour quel emploi ? | Für welche Stelle?
+Add a job first. | Ajoutez d’abord un emploi. | Erfassen Sie zuerst eine Stelle.
+Total actually received (optional) | Total réellement reçu (facultatif) | Tatsächlich erhaltenes Total (freiwillig)
+If filled, this replaces the calculated total, birth allowance included. | S’il est rempli, il remplace le total calculé, allocation de naissance comprise. | Ersetzt das berechnete Total, inklusive Geburtszulage.
+Deducted: AHV/IV/EO, ALV, accident, sickness and pension fund, or the certificate figures spread evenly. Family allowances are listed separately. | Déduit : AVS/AI/APG, AC, accidents, maladie et LPP, ou les chiffres du certificat répartis également. Les allocations familiales figurent à part. | Abgezogen: AHV/IV/EO, ALV, Unfall, Krankheit und BVG oder die gleichmässig verteilten Werte des Lohnausweises. Familienzulagen stehen separat.
+Individual taxation | Imposition individuelle | Individualbesteuerung
+Illustration only | À titre d’illustration | Nur zur Illustration
+Voters accepted federal individual taxation on 8 March 2026. It takes effect on 1 January 2032. | L’imposition individuelle fédérale a été acceptée en votation le 8 mars 2026. Elle entre en vigueur le 1er janvier 2032. | Die Individualbesteuerung des Bundes wurde am 8. März 2026 angenommen. Sie tritt am 1. Januar 2032 in Kraft.
+Copy this text and keep it somewhere private: it holds your salaries. Paste it back here to load it on another device. | Copiez ce texte et gardez-le en lieu sûr : il contient vos salaires. Collez-le ici pour le charger sur un autre appareil. | Kopieren Sie diesen Text und bewahren Sie ihn privat auf: Er enthält Ihre Löhne. Fügen Sie ihn hier ein, um ihn auf einem anderen Gerät zu laden.
+Household data (JSON) | Données du ménage (JSON) | Haushaltsdaten (JSON)
+Copy my data | Copier mes données | Daten kopieren
+Load | Charger | Laden
+Copied. | Copié. | Kopiert.
+Loaded. | Chargé. | Geladen.
+Copying is blocked here. The text is selected: copy it by hand. | La copie est bloquée ici. Le texte est sélectionné : copiez-le à la main. | Kopieren ist hier blockiert. Der Text ist markiert: Kopieren Sie ihn von Hand.
+This is not household data from this page. Paste the complete text you copied and press Load again. | Ce ne sont pas des données de cette page. Collez le texte complet copié et touchez de nouveau Charger. | Das sind keine Daten dieser Seite. Fügen Sie den ganzen kopierten Text ein und tippen Sie nochmals auf Laden.
+Enter the exchange rate to include this salary | Saisissez le taux de change pour compter ce salaire | Geben Sie den Wechselkurs ein, damit dieser Lohn zählt
+Enter a year such as 1988. The last valid year is used. | Saisissez une année, par ex. 1988. La dernière année valable est utilisée. | Geben Sie ein Jahr ein, z. B. 1988. Das letzte gültige Jahr gilt.
+Enter this figure from your pension certificate. | Reprenez ce chiffre du certificat de prévoyance. | Übernehmen Sie diesen Wert aus dem Vorsorgeausweis.
+Enter a number from 0 to {0}. The last valid amount is used. | Saisissez un nombre de 0 à {0}. Le dernier montant valable est utilisé. | Geben Sie eine Zahl von 0 bis {0} ein. Der letzte gültige Betrag gilt.
+Enter a number, 0 or more. The last valid amount is used. | Saisissez un nombre, 0 ou plus. Le dernier montant valable est utilisé. | Geben Sie eine Zahl ab 0 ein. Der letzte gültige Betrag gilt.

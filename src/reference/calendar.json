@@ -1,0 +1,13 @@
+{
+  "about": "What changes every year, where it is published, and the last year that is loaded. tools/due.mjs reads this and opens a reminder on GitHub when something new should be out. After loading the new numbers, raise loaded.",
+  "items": [
+    { "id": "fx-year", "what": "Yearly average exchange rates", "where": "src/reference/exchange-rates.json, yearly", "source": "https://www.estv.admin.ch/de/fremdwaehrungskurse-estv", "out": "01-20", "forYear": -1, "loaded": 2025 },
+    { "id": "fr-guide", "what": "Fribourg tax instructions and FriTax: tariff, deductions, codes", "where": "src/engine.js, PARAMS[year].fr", "source": "https://www.fr.ch/impots/personnes-physiques/fritax/telecharger-fritax", "out": "01-15", "forYear": -1, "loaded": 2025 },
+    { "id": "communes", "what": "Tax rates of the communes for the new year", "where": "server/estv.mjs, YEARS. The local servers then read the new year themselves", "source": "https://swisstaxcalculator.estv.admin.ch/#/taxdata/tax-rates", "out": "02-15", "forYear": 0, "loaded": 2026 },
+    { "id": "cantons", "what": "Cantonal guides: kilometre rates, medical, training and donation limits, rules for low incomes", "where": "src/cantons.js, CANTON_RULES", "source": "https://www.estv2.admin.ch/stp/sm/fahrkosten-de-fr.pdf", "out": "03-01", "forYear": 0, "loaded": 2026 },
+    { "id": "federal", "what": "Federal tax: tariff, deductions and limits (ESTV circular)", "where": "src/engine.js, PARAMS[year].ch", "source": "https://www.estv.admin.ch/de/rundschreiben-direkten-bundessteuer", "out": "10-01", "forYear": 1, "loaded": 2026 },
+    { "id": "social", "what": "AHV, ALV, pension fund and pillar 3a limits", "where": "src/engine.js, PARAMS[year].social and pension", "source": "https://www.bsv.admin.ch/de/medienmitteilungen", "out": "11-15", "forYear": 1, "loaded": 2026 },
+    { "id": "allowances", "what": "Family allowances of the cantons", "where": "src/engine.js, PARAMS[year].allowances", "source": "https://www.bsv.admin.ch/de/familienzulagen-arten-ansatze-und-voraussetzungen", "out": "12-15", "forYear": 1, "loaded": 2026 },
+    { "id": "eth-pension", "what": "Pension fund plan of the ETH Domain (PUBLICA)", "where": "src/engine.js, pension, eth…", "source": "https://www.publica.ch", "out": "01-15", "forYear": 0, "loaded": 2025 }
+  ]
+}
