@@ -60,9 +60,9 @@ button { border: 0; background: none; padding: 0; text-align: left; cursor: poin
 
 /* Floating controls */
 .pill { position: fixed; z-index: 20; top: 14px; border-radius: 22px; }
-#year { left: 16px; width: var(--yw, 96px); height: 44px; overflow: hidden; transition: width .5s var(--spring), height .5s var(--spring); }
+#year { left: 16px; width: var(--yw, 96px); height: 44px; overflow: hidden; overflow: clip; transition: width .5s var(--spring), height .5s var(--spring); }
 #year.open { width: 168px; height: var(--yh, 160px); }
-#set { right: 16px; width: 44px; height: 44px; overflow: hidden; transition: width .5s var(--spring), height .5s var(--spring); }
+#set { right: 16px; width: 44px; height: 44px; overflow: hidden; overflow: clip; transition: width .5s var(--spring), height .5s var(--spring); }
 #set.open { width: min(300px, calc(100vw - 32px)); height: var(--sh, 340px); }
 #set-btn { position: absolute; right: 0; top: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
 #set-title { position: absolute; left: 16px; top: 0; line-height: 44px; font-weight: 700; opacity: 0; transition: opacity .2s; } #set.open #set-title { opacity: 1; }
