@@ -352,7 +352,7 @@ function drawExpert(focusId) {
       'Salary',
       ['Yearly gross salary', x => (typed(x) ? cell('annual', 'Yearly gross salary', { strong: true })(x) : works(x) ? output('annual', true)(x) : '')],
       ['Salary currency', when(typed, cell('currency', 'Salary currency', { options: CURRENCIES.map(c => [c, c === 'OTHER' ? 'Other' : c]), redraw: true }))], ['Currency code, 3 letters', when(x => typed(x) && x.currency === 'OTHER', cell('currencyCode', 'Currency code, 3 letters', { code: true }))],
-      ['Exchange rate to CHF', when(x => typed(x) && isForeign(x), x => field(x.id, 'rate', 'Exchange rate to CHF', { fx: true, bare: true, after: `<button type="button" class="link" data-fx-box="${x.id}" data-fx-use="${x.id}">Use the federal rate</button>` })), 'Federal rate until you type your own.'],
+      ['Exchange rate to CHF', when(x => works(x) && isForeign(x) && (!x.certificate || x.certificate.foreign), x => field(x.id, 'rate', 'Exchange rate to CHF', { fx: true, bare: true, after: `<button type="button" class="link" data-fx-box="${x.id}" data-fx-use="${x.id}">Use the federal rate</button>` })), 'Federal rate until you type your own.'],
       ['Counted for the months worked, CHF', when(works, output('share'))],
       ['Bonus or one-off payments', when(typed, cell('bonus', 'Bonus or one-off payments')), 'Counted in full, in the last month of the job.'],
       ['Employer adds its half', when(self, cell('employerAdds', 'Employer adds its half', yes)), 'Of the social contributions, on top of the salary.'], ['Other contributions, not refunded', when(self, cell('otherContrib', 'Other contributions, not refunded')), 'FAK and admin costs, total for this job.'],
@@ -436,8 +436,8 @@ function pensionLine(p, person) {
 function salaryLine(p) {
   const n = p.to - p.from + 1, year = annualOf(p);
   if (n < 1) return 'The job ends before it starts. Correct the months.';
-  if (isForeign(p) && !p.certificate && !rateOf(p)) return 'No exchange rate yet, so it counts as CHF 0.';
-  const line = `${n} of 12 months: CHF ${chf(p.certificate ? certGross(p.certificate) : year * n / 12)}`;
+  if (isForeign(p) && (!p.certificate || p.certificate.foreign) && !rateOf(p)) return 'No exchange rate yet, so it counts as CHF 0.';
+  const line = `${n} of 12 months: CHF ${chf(p.certificate ? certGross(certInChf(p)) : year * n / 12)}`;
   return isForeign(p) && !p.certificate ? `<span>\u00d7 ${p.rate < 0.01 ? showNumber(p.rate) : p.rate.toFixed(4)} = CHF ${chf(year)} a year</span><br><span>${line}</span>` : `<span>${line}</span>`;
 }
 function liveNotes() {
@@ -450,7 +450,7 @@ function liveNotes() {
   }
   for (const e of document.querySelectorAll('[data-pension-line]')) { const p = findObject(e.dataset.pensionLine); if (p) e.innerHTML = pensionLine(p, ownerOf(p)); }
   for (const e of document.querySelectorAll('[data-live]')) {
-    const p = findObject(e.dataset.id), n = p && p.to - p.from + 1, c = p?.certificate;
+    const p = findObject(e.dataset.id), n = p && p.to - p.from + 1, c = p?.certificate ? certInChf(p) : null;
     if (p) e.textContent = e.dataset.live === 'annual' ? chf(annualOf(p)) : n < 1 ? 'Check the months' : e.dataset.live === 'share' ? chf(c ? certGross(c) : annualOf(p) * n / 12) : chf2(c ? c.f10_1 / n : pensionOf(p, ownerOf(p).birthYear, year, PARAMS[year]).month);
   }
   document.querySelectorAll('[data-cur-of]').forEach(e => { const p = findObject(e.dataset.curOf); if (p) e.textContent = currencyName(p); });

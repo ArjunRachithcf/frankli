@@ -321,6 +321,8 @@ main { transition: transform .6s var(--slide), border-radius .6s; }
 .crow { display: grid; grid-template-columns: minmax(0, 1fr) 10.4rem; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--rule); }
 .crow.long { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 .crow label { font-size: 15px; line-height: 20px; }
+.crow select { width: 100%; min-height: 44px; border: 0; border-radius: 13px; -webkit-appearance: none; appearance: none; padding: 0 32px 0 12px; font-weight: 600; text-align: right; text-align-last: right; background: linear-gradient(45deg, transparent 50%, var(--mute) 50%) calc(100% - 19px) 50% / 6px 6px no-repeat, linear-gradient(-45deg, transparent 50%, var(--mute) 50%) calc(100% - 13px) 50% / 6px 6px no-repeat, var(--key); }
+.crow select option { color: #1d1d1f; background: #fff; }
 .panel input:not([type="radio"]) { width: 100%; min-width: 0; min-height: 44px; border: 0; border-radius: 13px; background: var(--key); padding: 0 12px; font-weight: 600; }
 input.num { text-align: right; }
 .read { color: var(--mute); font-size: 14px; }

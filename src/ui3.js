@@ -230,7 +230,7 @@ document.addEventListener('input', e => {
   if (c?.cert) {
     const d = drafts[c.cert];
     if (!d) return;
-    if (c.ck === 'choice') d.choice = e.target.value; else if (c.ck === 'allowances') d.allowances = e.target.value; else d.values[c.ck] = e.target.value;
+    if (c.ck === 'choice') d.choice = e.target.value; else if (c.ck === 'currency') d.currency = e.target.value; else if (c.ck === 'code') d.code = e.target.value; else if (c.ck === 'allowances') d.allowances = e.target.value; else d.values[c.ck] = e.target.value;
     $('ce-' + c.cert).textContent = '';
     refreshChecks(c.cert);
     return;

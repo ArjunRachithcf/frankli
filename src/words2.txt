@@ -200,7 +200,6 @@ Wealth deduction, couples and single parents (falls with wealth) | Déduction su
 Wealth deduction, single people (falls with wealth) | Déduction sur la fortune, personnes seules (dégressive) | Vermögensabzug, Alleinstehende (sinkend)
 Wealth tax rates | Barème de l’impôt sur la fortune | Vermögenssteuertarif
 Salary certificate | Certificat de salaire | Lohnausweis
-Foreign employers usually issue no Swiss salary certificate. Enter these months by hand. | Un employeur étranger ne délivre en général pas de certificat de salaire suisse. Saisissez ces mois à la main. | Ausländische Arbeitgeber stellen meist keinen Schweizer Lohnausweis aus. Erfassen Sie diese Monate von Hand.
 Upload salary certificate (PDF or photo) | Envoyer le certificat (PDF ou photo) | Lohnausweis hochladen (PDF oder Foto)
 Salary certificate file | Fichier du certificat de salaire | Datei mit Lohnausweis
 Enter certificate figures by hand | Saisir les chiffres à la main | Werte von Hand eingeben
@@ -251,8 +250,6 @@ Other benefits | Autres prestations | Andere Leistungen
 Remarks | Observations | Bemerkungen
 Other fields, not used in the calculation | Autres champs, non utilisés dans le calcul | Übrige Felder, nicht für die Berechnung
 Does the gross salary (field 8) include family allowances paid through payroll? | Le salaire brut (chiffre 8) comprend-il des allocations familiales ? | Enthält der Bruttolohn (Ziffer 8) Familienzulagen?
-Yes, amount: CHF | Oui, montant : CHF | Ja, Betrag: CHF
-Family allowances included in field 8, CHF | Allocations familiales comprises au chiffre 8, CHF | In Ziffer 8 enthaltene Familienzulagen, CHF
 For comparison: the tool calculates CHF {0} of allowances from this person’s fund in these months. | Pour comparaison : l’outil calcule CHF {0} d’allocations de la caisse de cette personne pour ces mois. | Zum Vergleich: Das Tool berechnet CHF {0} Zulagen von der Kasse dieser Person in diesen Monaten.
 Correct {0}: this value cannot be read. | Corrigez {0} : cette valeur est illisible. | Korrigieren Sie {0}: Dieser Wert ist nicht lesbar.
 Enter field 8, the gross salary total. | Saisissez le chiffre 8, le total du salaire brut. | Geben Sie Ziffer 8 ein, das Total des Bruttolohns.
@@ -528,3 +525,16 @@ The December job, for the whole year. Replaces all jobs | L’emploi de décembr
 The December address, for the whole year | L’adresse de décembre, pour toute l’année | Die Adresse vom Dezember, für das ganze Jahr
 {0}: CHF {1} | {0} : CHF {1} | {0}: CHF {1}
 now: CHF {0} | actuel : CHF {0} | jetzt: CHF {0}
+If your foreign employer filled in a Swiss salary certificate, use it here. Its amounts may be in another currency. | Si votre employeur étranger a rempli un certificat de salaire suisse, utilisez-le ici. Ses montants peuvent être dans une autre monnaie. | Hat Ihr ausländischer Arbeitgeber einen Schweizer Lohnausweis ausgefüllt, nutzen Sie ihn hier. Die Beträge können in einer anderen Währung sein.
+Yes, amount: | Oui, montant : | Ja, Betrag:
+Family allowances included in field 8 | Allocations familiales comprises au chiffre 8 | In Ziffer 8 enthaltene Familienzulagen
+Currency of the amounts | Monnaie des montants | Währung der Beträge
+Amounts in {0}, as printed. | Montants en {0}, comme imprimés. | Beträge in {0}, wie gedruckt.
+In CHF: gross {0}, net {1}. | En CHF : brut {0}, net {1}. | In CHF: brutto {0}, netto {1}.
+Enter the exchange rate above. | Entrez le taux de change ci-dessus. | Geben Sie oben den Wechselkurs ein.
+Another job in these months is counted as well: {0}, {1}. Remove it if this certificate includes it. | Un autre emploi pendant ces mois compte aussi : {0}, {1}. Supprimez-le si ce certificat le comprend. | Eine weitere Stelle in diesen Monaten zählt auch: {0}, {1}. Entfernen Sie sie, wenn dieser Lohnausweis sie enthält.
+After this step, enter the exchange rate for this job. | Entrez ensuite le taux de change de cet emploi. | Geben Sie danach den Wechselkurs für diese Stelle ein.
+Counted at {0} CHF per {1}: gross CHF {2}. You can change the rate afterwards. | Compté à {0} CHF pour 1 {1} : brut CHF {2}. Vous pourrez changer le taux ensuite. | Gerechnet mit {0} CHF pro {1}: brutto CHF {2}. Den Kurs können Sie danach ändern.
+Counted at {0} CHF per {1}. You can change the rate afterwards. | Compté à {0} CHF pour 1 {1}. Vous pourrez changer le taux ensuite. | Gerechnet mit {0} CHF pro {1}. Den Kurs können Sie danach ändern.
+Enter the currency code, 3 letters. | Entrez le code de la monnaie, 3 lettres. | Geben Sie den Währungscode ein, 3 Buchstaben.
+The remarks on the certificate mention {0}, but the currency here is {1}. Check which one the amounts are in. | Les observations du certificat mentionnent {0}, mais la monnaie choisie ici est {1}. Vérifiez celle des montants. | Die Bemerkungen im Lohnausweis nennen {0}, hier ist aber {1} gewählt. Prüfen Sie, in welcher Währung die Beträge sind.

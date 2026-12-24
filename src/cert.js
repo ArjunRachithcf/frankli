@@ -3,9 +3,10 @@
 const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 const CERT_PROMPT = `This should be a Swiss salary certificate (Form 11; Lohnausweis, certificat de salaire, certificato di salario).
 Reply with JSON only, no prose, with exactly these keys:
-{isSalaryCertificate, year, periodFrom, periodTo, employerName, f1_salary, f2_1_board, f2_2_car, f2_3_other, f3_irregular, f4_capital, f5_participation, f6_board_fees, f7_other, f8_gross_total, f9_social_contributions, f10_1_pension, f10_2_pension_buyin, f11_net, f12_withholding_tax, f13_expenses_total, f15_remarks, familyAllowancesAmount, unreadable}
+{isSalaryCertificate, year, periodFrom, periodTo, employerName, f1_salary, f2_1_board, f2_2_car, f2_3_other, f3_irregular, f4_capital, f5_participation, f6_board_fees, f7_other, f8_gross_total, f9_social_contributions, f10_1_pension, f10_2_pension_buyin, f11_net, f12_withholding_tax, f13_expenses_total, f15_remarks, familyAllowancesAmount, currency, unreadable}
 isSalaryCertificate is true or false. The number after "f" is the field number on the form.
-Dates as YYYY-MM-DD. Amounts as plain numbers in CHF.
+Dates as YYYY-MM-DD. Amounts as plain numbers exactly as printed. Do not convert them.
+currency: three-letter code of the printed amounts. The form is in CHF unless the certificate itself says otherwise, for example in field 15 or in a note such as "all values are in euros".
 Use null for anything absent or not clearly readable, and list the names of unreadable fields in unreadable.
 Do not guess or compute missing values.
 Do not return the AHV number, the date of birth or the employee's address.
@@ -45,15 +46,15 @@ function certActions(id) {
 function certBlock(x) {
   const d = drafts[x.id], c = x.certificate;
   let html = '<h4>Salary certificate</h4>'
-    + (isSelfPaid(x.status) ? '<p class="note">Foreign employers usually issue no Swiss salary certificate. Enter these months by hand.</p>' : '');
+    + (isSelfPaid(x.status) ? '<p class="note">If your foreign employer filled in a Swiss salary certificate, use it here. Its amounts may be in another currency.</p>' : '');
   if (d?.message) html += `<p class="problem" role="status">${esc(d.message)}</p>`;
   if (d?.phase === 'reading') {
     return html + `<div class="info reading" role="status"><span>Reading the certificate\u2026</span><button type="button" class="plain" id="cancel-${x.id}" data-cert-cancel="${x.id}">Cancel</button></div>`;
   }
   if (d?.phase === 'review') return html + certPanel(x, d);
   if (c) {
-    const line = (label, n) => (n === null ? '' : `<div><dt>${label}</dt><dd>${chf2(n)}</dd></div>`);
-    return html + `<div class="info"><p><strong>Figures from salary certificate</strong>${c.employerName ? '<br>' + esc(c.employerName) : ''}${c.year ? `, ${c.year}` : ''}</p>
+    const line = (label, n) => (n === null ? '' : `<div><dt>${label}</dt><dd>${chf2(n)}</dd></div>`), k = certRate(x);
+    return html + `<div class="info"><p><strong>Figures from salary certificate</strong>${c.employerName ? '<br>' + esc(c.employerName) : ''}${c.year ? `, ${c.year}` : ''}</p>${c.foreign ? `<p><span>Amounts in ${esc(currencyName(x))}, as printed.</span> <span>${k > 0 ? `In CHF: gross ${chf(c.f8 * k)}, net ${chf((c.f8 - c.f9 - c.f10_1 - c.f10_2) * k)}.` : 'Enter the exchange rate above.'}</span></p>` : ''}
       <dl class="figures">${line('Gross salary (8)', c.f8)}${c.allowancesIncluded ? line('of which family allowances', c.allowancesIncluded) : ''}${line('Contributions (9)', c.f9)}${line('Pension fund (10.1)', c.f10_1)}${c.f10_2 ? line('Pension buy-in (10.2)', c.f10_2) : ''}${line('Net salary (11)', c.f11)}${line('Withholding tax (12), not used', c.f12)}${line('Expenses (13), not used', c.f13)}</dl>
       ${c.f10_2 ? '<p>The buy-in is deducted from here. Do not enter it again under Deductions.</p>' : ''}</div>
       <div class="actions"><button type="button" id="edit-${x.id}" data-cert-edit="${x.id}">Change figures</button><button type="button" data-cert-remove="${x.id}">Remove certificate figures</button></div>`;
@@ -72,13 +73,16 @@ function certPanel(x, d) {
   const q = `cq-${x.id}`;
   return `<div class="panel" role="group" aria-labelledby="cp-${x.id}"><h4 id="cp-${x.id}" tabindex="-1">${d.read ? 'Check what was read' : 'Certificate figures'}</h4>
     <p class="note">${d.read ? 'Compare each value with your certificate and correct it. Leave a field empty if it is empty on the certificate. ' : ''}Nothing changes in this entry until you press \u201cUse these figures\u201d.</p>
+    <div class="crow"><label for="cc-${x.id}">Currency of the amounts</label><select id="cc-${x.id}" data-cert="${x.id}" data-ck="currency">${CURRENCIES.map(c => `<option value="${c}"${c === d.currency ? ' selected' : ''}>${c === 'OTHER' ? 'Other' : c}</option>`).join('')}</select></div>
+    <div class="crow" id="co-${x.id}"${d.currency === 'OTHER' ? '' : ' hidden'}><label for="ct-${x.id}">Currency code, 3 letters</label><input id="ct-${x.id}" type="text" maxlength="3" autocomplete="off" data-cert="${x.id}" data-ck="code" value="${esc(d.code)}"></div>
+    <p class="note" id="cr-${x.id}" role="status"></p>
     <div class="checks" id="cw-${x.id}" role="status"></div>
     ${CERT_FIELDS.filter(f => f[4]).map(row).join('')}
     <details><summary>Other fields, not used in the calculation</summary>${CERT_FIELDS.filter(f => !f[4]).map(row).join('')}</details>
     <fieldset><legend>Does the gross salary (field 8) include family allowances paid through payroll?</legend>
       <label class="choice"><input type="radio" name="${q}" id="${q}-no" value="no" data-cert="${x.id}" data-ck="choice"${d.choice === 'no' ? ' checked' : ''}> No</label>
-      <label class="choice"><input type="radio" name="${q}" id="${q}-yes" value="yes" data-cert="${x.id}" data-ck="choice"${d.choice === 'yes' ? ' checked' : ''}> Yes, amount: CHF</label>
-      <input type="text" inputmode="decimal" class="num" id="${q}-amount" data-cert="${x.id}" data-ck="allowances" aria-label="Family allowances included in field 8, CHF" value="${esc(d.allowances)}">
+      <label class="choice"><input type="radio" name="${q}" id="${q}-yes" value="yes" data-cert="${x.id}" data-ck="choice"${d.choice === 'yes' ? ' checked' : ''}> Yes, amount: <span data-cc="${x.id}"></span></label>
+      <input type="text" inputmode="decimal" class="num" id="${q}-amount" data-cert="${x.id}" data-ck="allowances" aria-label="Family allowances included in field 8" value="${esc(d.allowances)}">
       <p class="note" id="ch-${x.id}"></p></fieldset>
     <p class="problem" id="ce-${x.id}" role="alert"></p>
     <div class="actions"><button type="button" class="main" data-cert-use="${x.id}">Use these figures</button><button type="button" data-cert-discard="${x.id}">Discard</button></div></div>`;
@@ -92,6 +96,7 @@ function draftData(id) {
     data[key] = t === '' ? null : parseCertificateValue(type, t);
     if (t !== '' && data[key] === null) bad.push(key);
   }
+  data.currency = d.currency === 'OTHER' ? d.code.trim().toUpperCase() : d.currency;
   return { data, bad };
 }
 // Allowances the tool expects this person's fund to pay in the months of the certificate
@@ -104,7 +109,15 @@ function refreshChecks(id) {
   if (drafts[id]?.phase !== 'review' || !$('cw-' + id)) return;
   const { data, bad } = draftData(id);
   for (const [key] of CERT_FIELDS) $(`c-${id}-${key}`).setAttribute('aria-invalid', String(bad.includes(key)));
-  $('cw-' + id).innerHTML = certificateChecks(data, state.year).map(t => `<p class="problem">${esc(t)}</p>`).join('');
+  // Other jobs of the same person in these months would be counted on top of the certificate
+  const x = findObject(id), m = certificateMonths(data.periodFrom, data.periodTo, state.year), who = ownerOf(x);
+  const more = m ? who.periods.filter(q => q !== x && q.status !== 'none' && periodValid(q) && q.from <= m.to && q.to >= m.from).map(q => `Another job in these months is counted as well: ${jobName(q)}, ${spanText(q)}. Remove it if this certificate includes it.`) : [];
+  const cur = drafts[id].currency, name = data.currency || '?', same = x.currency === cur && x.rateSource === 'user' && x.rate > 0;
+  document.querySelector(`[data-cc="${id}"]`).textContent = name; $('co-' + id).hidden = cur !== 'OTHER';
+  const rate = cur === 'CHF' ? 1 : same ? x.rate : autoRate({ ...x, ...(m || {}), currency: cur }, PARAMS[state.year]);
+  $('cr-' + id).textContent = cur === 'CHF' ? '' : !rate ? 'After this step, enter the exchange rate for this job.'
+    : `Counted at ${rate.toFixed(4)} CHF per ${name}${data.f8_gross_total > 0 ? `: gross CHF ${chf(data.f8_gross_total * rate)}` : ''}. You can change the rate afterwards.`;
+  $('cw-' + id).innerHTML = [...certificateChecks(data, state.year), ...more].map(t => `<p class="problem">${esc(t)}</p>`).join('');
   $('ch-' + id).textContent = `For comparison: the tool calculates CHF ${chf(expectedAllowances(id, data))} of allowances from this person\u2019s fund in these months.`;
 }
 function drawCert(id, focusId) {
@@ -121,7 +134,8 @@ function closeDraft(id) { drafts[id]?.ctrl?.abort(); delete drafts[id]; }
 function openPanel(id, read, message = '') {
   closeDraft(id);
   const text = v => (v === null || v === undefined ? '' : String(v));
-  drafts[id] = { phase: 'review', read, message, choice: '', allowances: text(read?.familyAllowancesAmount),
+  const cur = read?.currency || findObject(id).currency, own = CURRENCIES.includes(cur) && cur !== 'OTHER';
+  drafts[id] = { phase: 'review', read, message, currency: own ? cur : 'OTHER', code: own ? '' : read?.currency || findObject(id).currencyCode || '', choice: '', allowances: text(read?.familyAllowancesAmount),
     values: Object.fromEntries(CERT_FIELDS.map(([key, , , type]) => [key, type === 'amount' && read?.[key] != null ? showNumber(read[key]) : text(read?.[key])])) };
   drawCert(id, 'cp-' + id);
 }
@@ -131,7 +145,7 @@ function editCertificate(id) {
   const v = { employerName: c.employerName, year: c.year, periodFrom: c.from, periodTo: c.to, f8_gross_total: c.f8, f9_social_contributions: c.f9,
     f10_1_pension: c.f10_1, f10_2_pension_buyin: c.f10_2, f11_net: c.f11, f12_withholding_tax: c.f12, f13_expenses_total: c.f13 };
   for (const [k, x] of Object.entries(v)) drafts[id].values[k] = x === null ? '' : String(x);
-  Object.assign(drafts[id], { choice: c.allowancesIncluded > 0 ? 'yes' : 'no', allowances: String(c.allowancesIncluded || ''), source: c.source });
+  Object.assign(drafts[id], { ...(c.foreign ? {} : { currency: 'CHF', code: '' }), choice: c.allowancesIncluded > 0 ? 'yes' : 'no', allowances: String(c.allowancesIncluded || ''), source: c.source });
   drawCert(id, 'cp-' + id);
 }
 function useDraft(id) {
@@ -139,6 +153,7 @@ function useDraft(id) {
   const stop = (text, focus) => { $('ce-' + id).textContent = text; $(focus).focus(); };
   const label = key => { const f = CERT_FIELDS.find(x => x[0] === key); return f[1] ? `field ${f[1]} (${f[2]})` : f[2]; };
   if (bad.length) { const el = $(`c-${id}-${bad[0]}`), box = el.closest('details'); if (box) box.open = true; return stop(`Correct ${label(bad[0])}: this value cannot be read.`, el.id); }
+  if (!/^[A-Z]{3}$/.test(data.currency)) return stop('Enter the currency code, 3 letters.', `ct-${id}`);
   if (!(data.f8_gross_total > 0)) return stop('Enter field 8, the gross salary total.', `c-${id}-f8_gross_total`);
   if (data.f9_social_contributions === null) return stop('Enter field 9, the contributions. Enter 0 if there are none.', `c-${id}-f9_social_contributions`);
   if (!d.choice) return stop('Answer whether field 8 includes family allowances.', `cq-${id}-no`);

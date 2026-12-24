@@ -134,10 +134,13 @@ const pensionFields = x => field(x.id, 'pensionMode', 'How is the pension contri
 const currencyFields = x => segment(CURRENCIES.map(c => [c, c === 'OTHER' ? 'Other' : c]), x.currency, `data-job="${x.id}" data-currency`, 'Salary currency')
   + (x.currency === 'OTHER' ? field(x.id, 'currencyCode', 'Currency code, 3 letters', { code: true }) : '')
   + `<p class="line"><span data-prorata="${x.id}"></span></p>`
-  + (!isForeign(x) ? '' : field(x.id, 'rate', `CHF for 1 <span data-cur-of="${x.id}"></span> <span class="tag" data-fx-tag="${x.id}">Provisional</span>`, { fx: true, hint: `<span data-fx-line="${x.id}"></span>` })
+  + (!isForeign(x) ? '' : rateField(x));
+const rateField = x => (field(x.id, 'rate', `CHF for 1 <span data-cur-of="${x.id}"></span> <span class="tag" data-fx-tag="${x.id}">Provisional</span>`, { fx: true, hint: `<span data-fx-line="${x.id}"></span>` })
     + `<div class="actions" data-fx-box="${x.id}"><button type="button" data-fx-use="${x.id}">Use the federal rate</button></div>`);
+// The rate of a job whose certificate is in another currency
+const certRateField = x => (!x.certificate.foreign ? '' : (x.currency === 'OTHER' && !x.currencyCode ? field(x.id, 'currencyCode', 'Currency code, 3 letters', { code: true }) : '') + rateField(x));
 const buyinHint = p => {
-  const x = sum(p.periods.filter(q => periodActive(q) && q.certificate), q => q.certificate.f10_2);
+  const x = sum(p.periods.filter(q => periodActive(q) && q.certificate), q => certInChf(q).f10_2);
   return x > 0 ? `CHF ${chf(x)} is already counted from your salary certificate (field 10.2). Do not enter it again.` : '';
 };
 
@@ -180,7 +183,7 @@ const SHEET = {
     let body = '';
     if (works) {
       body += x.certificate
-        ? `<div class="field big"><label for="f-${x.id}-annual">Yearly salary in CHF, from the certificate</label><input type="text" class="num" id="f-${x.id}-annual" readonly value="${esc(chf(annualOf(x)))}"></div><p class="line"><span data-prorata="${x.id}"></span></p>`
+        ? `<div class="field big"><label for="f-${x.id}-annual">Yearly salary in CHF, from the certificate</label><input type="text" class="num" id="f-${x.id}-annual" readonly value="${esc(chf(annualOf(x)))}"></div><p class="line"><span data-prorata="${x.id}"></span></p>${certRateField(x)}`
         : field(x.id, 'annual', `Yearly gross salary, ${name}`, { big: true }) + currencyFields(x);
     }
     body += field(x.id, 'status', 'Who pays it?', { options: Object.entries(STATUS), wide: true, redraw: true })

@@ -464,6 +464,12 @@ function parseCertificateValue(type, x) {
   return plainText(x, type === 'remarks' ? 200 : 100);
 }
 
+// A foreign currency named in a remark, such as "All amounts are in euros"
+function mentionedCurrency(text) {
+  const t = String(text || ''), found = [['EUR', /\beuros?\b|\bEUR\b|\u20ac/i], ['USD', /\bUSD\b|\bUS[- ]?dollars?\b|\bUS\$/i], ['GBP', /\bGBP\b|\bpounds? sterling\b|\blivres? sterling\b|\u00a3/i]].filter(([, re]) => re.test(t)).map(x => x[0]);
+  return found.length === 1 ? found[0] : null;
+}
+
 // Reads Claude's answer. The text is untrusted: only known keys, strictly parsed, are taken over.
 function parseCertificateAnswer(text) {
   const fail = reason => ({ ok: false, reason });
@@ -479,6 +485,8 @@ function parseCertificateAnswer(text) {
   const read = (key, type) => (Object.hasOwn(raw, key) && !unreadable.includes(key) ? parseCertificateValue(type, raw[key]) : null);
   const data = Object.fromEntries(CERT_FIELDS.map(([key, , , type]) => [key, read(key, type)]));
   data.familyAllowancesAmount = read('familyAllowancesAmount', 'amount');
+  const named = mentionedCurrency(data.f15_remarks), code = typeof raw.currency === 'string' && /^[A-Z]{3}$/.test(raw.currency.trim().toUpperCase()) ? raw.currency.trim().toUpperCase() : null;
+  data.currency = code && !unreadable.includes('currency') ? code : named || 'CHF';
   return { ok: true, data };
 }
 
@@ -489,6 +497,8 @@ function certificateChecks(d, taxYear) {
   const wrong = years.find(y => y !== taxYear);
   if (wrong) out.push(`This certificate is for ${wrong}, but you are filling in ${taxYear}.`);
   if (d.periodFrom && d.periodTo && d.periodFrom > d.periodTo) out.push('The certificate period ends before it starts. Check fields E.');
+  const named = mentionedCurrency(d.f15_remarks);
+  if (named && named !== (d.currency || 'CHF')) out.push(`The remarks on the certificate mention ${named}, but the currency here is ${d.currency || 'CHF'}. Check which one the amounts are in.`);
   if (d.f8_gross_total !== null && d.f9_social_contributions !== null && d.f11_net !== null) {
     const net = d.f8_gross_total - d.f9_social_contributions - n(d.f10_1_pension) - n(d.f10_2_pension_buyin);
     if (Math.abs(net - d.f11_net) > 1 + 1e-9) out.push(`Field 8 less fields 9, 10.1 and 10.2 gives ${francs(net)}, but field 11 says ${francs(d.f11_net)}. Check these amounts.`);
@@ -503,17 +513,25 @@ function certificateMonths(from, to, taxYear) {
 }
 
 // Puts reviewed figures on an employment period. "before" lets the removal undo what the certificate changed.
+// Amounts in another currency stay as printed; the exchange rate of the job turns them into CHF.
+const certTerms = p => ({ from: p.from, to: p.to, label: p.label, bvg: p.bvg, currency: p.currency, currencyCode: p.currencyCode, rate: p.rate, rateSource: p.rateSource });
 function applyCertificate(period, d, allowancesIncluded, source, taxYear) {
-  const before = period.certificate ? period.certificate.before : { from: period.from, to: period.to, label: period.label, bvg: period.bvg };
+  const before = period.certificate ? period.certificate.before : certTerms(period);
   const months = certificateMonths(d.periodFrom, d.periodTo, taxYear);
   if (months) Object.assign(period, months);
   if (!period.label.trim() && d.employerName) period.label = d.employerName.slice(0, 60);
   if (d.f10_1_pension > 0) period.bvg = 'yes';
+  const code = d.currency || 'CHF', foreign = code !== 'CHF';
+  if (foreign) {
+    const own = CURRENCIES.includes(code) && code !== 'OTHER', same = own ? period.currency === code : period.currency === 'OTHER' && period.currencyCode === code;
+    if (!same) Object.assign(period, { currency: own ? code : 'OTHER', currencyCode: own ? '' : code, rate: null, rateSource: own ? 'auto' : 'user' });
+    Object.assign(period, withRate(period, PARAMS[taxYear]));
+  }
   period.certificate = {
     year: d.year, from: d.periodFrom, to: d.periodTo, employerName: d.employerName || '',
     f8: d.f8_gross_total, f9: d.f9_social_contributions, f10_1: d.f10_1_pension || 0, f10_2: d.f10_2_pension_buyin || 0,
-    f11: d.f11_net, f12: d.f12_withholding_tax, f13: d.f13_expenses_total, allowancesIncluded, source,
-    before, applied: { from: period.from, to: period.to, label: period.label, bvg: period.bvg }
+    f11: d.f11_net, f12: d.f12_withholding_tax, f13: d.f13_expenses_total, allowancesIncluded, source, foreign,
+    before, applied: certTerms(period)
   };
 }
 // Back to estimates. Values the user changed after applying the certificate are kept.
@@ -521,15 +539,20 @@ function removeCertificate(period) {
   const c = period.certificate;
   period.certificate = null;
   if (c && c.before && c.applied) for (const k of ['from', 'to', 'label', 'bvg']) if (period[k] === c.applied[k]) period[k] = c.before[k];
+  if (c && c.foreign && c.before?.currency && period.currency === c.applied?.currency) for (const k of ['currency', 'currencyCode', 'rate', 'rateSource']) period[k] = c.before[k];
 }
+// CHF for 1 unit of the certificate's currency, and its amounts in CHF
+const certRate = p => (p.certificate.foreign ? rateOf(p) : 1);
+const certInChf = p => { const c = p.certificate, k = certRate(p); return k === 1 ? c : { ...c, f8: c.f8 * k, f9: c.f9 * k, f10_1: c.f10_1 * k, f10_2: c.f10_2 * k, allowancesIncluded: c.allowancesIncluded * k }; };
 const certGross = c => Math.max(0, c.f8 - c.allowancesIncluded);
 const cents = x => Math.round(x * 100) / 100;
 // Full-year salary of a period in CHF: as entered and converted, or annualised from the certificate
-const annualOf = p => (p.certificate ? certGross(p.certificate) * 12 / Math.max(1, p.to - p.from + 1) : p.annual * rateOf(p));
+const annualOf = p => (p.certificate ? certGross(certInChf(p)) * 12 / Math.max(1, p.to - p.from + 1) : p.annual * rateOf(p));
 // A copy of a period without its certificate, with the certificate figures turned into yearly and monthly estimates
 function asEstimate(p) {
   if (!p.certificate) return { ...p };
-  return { ...p, certificate: null, currency: 'CHF', currencyCode: '', rate: null, rateSource: 'user', pensionMode: 'amount', pensionExtra: 0, annual: cents(annualOf(p)), pension: cents(p.certificate.f10_1 / Math.max(1, p.to - p.from + 1)), bonus: 0 };
+  const n = Math.max(1, p.to - p.from + 1), money = p.certificate.foreign ? {} : { currency: 'CHF', currencyCode: '', rate: null, rateSource: 'user' };
+  return { ...p, certificate: null, ...money, pensionMode: 'amount', pensionExtra: 0, annual: cents(certGross(p.certificate) * 12 / n), pension: cents(certInChf(p).f10_1 / n), bonus: 0 };
 }
 
 // The entry for a new job, contract or status: same terms as before, starting the month after; one-off amounts are not repeated
@@ -545,7 +568,7 @@ const periodActive = p => p.status !== 'none' && periodValid(p);
 
 // A period with a certificate: its figures replace every estimate, spread evenly over the months.
 function computeCertified(period) {
-  const c = period.certificate, months = period.to - period.from + 1;
+  const c = certInChf(period), months = period.to - period.from + 1;
   const gross = certGross(c), cashContrib = c.f9 + c.f10_1 + c.f10_2;
   return { id: period.id, status: period.status, from: period.from, to: period.to, months, certified: true,
     gross, ahv: 0, alv: 0, nbu: 0, ktg: 0, pension: c.f10_1, certBuyin: c.f10_2,
@@ -929,7 +952,7 @@ function collectFlags(state, persons, children, addFlag, params) {
         if (x.status === 'noneu' && x.bvg === 'no') addFlag('3a-anobag-' + x.id, `${name}: ANobAG without a pension fund. Confirm the higher pillar 3a limit (20% of net earned income) applies.`);
       }
       const entry = `${name}, ${x.label.trim() || range(x)}`;
-      if (isForeign(x) && !x.certificate) {
+      if (isForeign(x) && (!x.certificate || x.certificate.foreign)) {
         const cur = currencyName(x);
         // The rate is part of the id, so a tick does not carry over to a changed rate
         if (!rateOf(x)) addFlag('fx-missing-' + x.id, `${entry}: enter the exchange rate for ${cur}. The entry counts as CHF 0 until then.`);
@@ -1227,11 +1250,11 @@ function cleanState(raw, taxYear = 2026) {
   const certificate = raw => {
     const c = obj(raw), f8 = num(c.f8, null);
     if (f8 === null) return null;
-    const undo = x => { const u = obj(x); return { from: int(u.from, 1, 1, 12), to: int(u.to, 12, 1, 12), label: text(u.label, ''), bvg: pick(u.bvg, yesNo, 'yes') }; };
+    const undo = x => { const u = obj(x); return { from: int(u.from, 1, 1, 12), to: int(u.to, 12, 1, 12), label: text(u.label, ''), bvg: pick(u.bvg, yesNo, 'yes'), currency: pick(u.currency, CURRENCIES, 'CHF'), currencyCode: /^[A-Z]{1,3}$/.test(u.currencyCode) ? u.currencyCode : '', rate: u.rate > 0 && u.rate < 1e5 ? u.rate : null, rateSource: pick(u.rateSource, ['auto', 'user'], 'user') }; };
     const known = c.before && c.applied;
     return { year: parseCertificateValue('year', c.year), from: parseDate(c.from), to: parseDate(c.to), employerName: plainText(c.employerName, 100) || '',
       f8, f9: num(c.f9, 0), f10_1: num(c.f10_1, 0), f10_2: num(c.f10_2, 0), f11: num(c.f11, null), f12: num(c.f12, null), f13: num(c.f13, null),
-      allowancesIncluded: Math.min(f8, num(c.allowancesIncluded, 0)), source: pick(c.source, ['upload', 'manual'], 'manual'),
+      allowancesIncluded: Math.min(f8, num(c.allowancesIncluded, 0)), source: pick(c.source, ['upload', 'manual'], 'manual'), foreign: c.foreign === true,
       before: known ? undo(c.before) : null, applied: known ? undo(c.applied) : null };
   };
   const out = {

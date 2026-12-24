@@ -26,9 +26,9 @@ The first start takes a few seconds: your computer reads the public tables of th
 
 Your entries stay in your browser. The server never sees them. Settings > *Save or load your data* moves them to another device.
 
-You can also open `index.html` as a file, without the server. Then only federal tax and Fribourg are worked out, and you type the communal coefficient yourself.
+You can also open `index.html` as a file, without the server. Then only federal tax and Fribourg are worked out, and you type the communal coefficient yourself. Chrome also doesn't always keep entries of a page opened this way, so use the server for anything you want to come back to.
 
-Reading a salary certificate from a photo or PDF works only when the page runs as an artifact in Claude, because Claude does the reading.
+Reading a salary certificate from a photo or PDF works only when the page runs as an artifact in Claude, because Claude does the reading. Certificates in euros, dollars or another currency are recognised too: the amounts stay as printed and are converted at the federal rate for those months, or at your own rate.
 
 ## What it covers
 

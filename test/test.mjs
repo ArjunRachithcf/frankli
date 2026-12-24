@@ -12,7 +12,7 @@ const tables = (() => { try { return JSON.parse(readFileSync(new URL('../data/es
 if (tables) globalThis.FRANKLI_DATA = tables;
 const E = new Function(code + `; return { PARAMS, COMMUNES, knownCoef, communesOf, communeName, syncCoef, computeTax, previewIndividual, fedTariff, frRate, frTax,
   fedTwoEarner, frChildDeductions, computePerson, computeAllowances, defaultState, cleanState, defaultStore, cleanStore, openYear, employmentInfo,
-  parseAmount, parseCertificateAnswer, certificateChecks, applyCertificate, removeCertificate, annualOf, frWealth, formSheet, commuteCost, followingPeriod, parseRate, parseNumber, autoRate, pensionOf, CANTON_NAMES, CANTON_RULES, CANTON_DATA, stretch, averageRate, cantonWealthTax, cantonSocial, allInCosts, isReady, COPY_PARTS, copyParts, copySame };`)();
+  parseAmount, parseCertificateAnswer, certificateChecks, applyCertificate, removeCertificate, annualOf, asEstimate, frWealth, formSheet, commuteCost, followingPeriod, parseRate, parseNumber, autoRate, pensionOf, CANTON_NAMES, CANTON_RULES, CANTON_DATA, stretch, averageRate, cantonWealthTax, cantonSocial, allInCosts, isReady, COPY_PARTS, copyParts, copySame };`)();
 // Tests 1 to 48 were written with fixed pension amounts: 450 and 400 a month, mode "amount"
 // The household behind the expected amounts: an invented family with a job abroad, a job change and a birth during the year
 const freshState = () => {
@@ -774,6 +774,31 @@ test('80 copied address: the one of December, with its rate', () => {
   const [a, b] = twoYears(); a.residence.periods = [{ id: 'a1', from: 1, to: 5, canton: 'VD', commune: 'Lausanne' }, { id: 'a2', from: 6, to: 12, canton: 'FR', commune: 'Bulle' }]; a.residence.coef = 77; a.edited['residence.coef'] = true;
   assert.ok(!E.copySame(a, b, 'address')); E.copyParts(a, b, ['address']);
   assert.deepEqual(b.residence.periods.map(x => [x.from, x.to, x.canton, x.commune]), [[1, 12, 'FR', 'Bulle']]); assert.equal(b.residence.coef, 77); assert.ok(E.copySame(a, b, 'address'));
+});
+
+// A certificate in another currency
+const euro = (over = {}) => ({ isSalaryCertificate: true, year: 2026, periodFrom: '2026-01-01', periodTo: '2026-10-31', employerName: 'Example Inc.', f8_gross_total: '60,000', f9_social_contributions: 3840, f10_1_pension: 2400, f11_net: 53760, f15_remarks: 'Tous les montants sont en euros. (All amounts are in euros.)', ...over });
+const readCert = over => E.parseCertificateAnswer(JSON.stringify(euro(over))).data;
+test('81 the currency of a certificate is recognised', () => {
+  assert.equal(readCert({ currency: 'EUR' }).currency, 'EUR'); assert.equal(readCert({ currency: ' eur ' }).currency, 'EUR'); assert.equal(readCert().currency, 'EUR', 'from the remark'); assert.equal(readCert({ currency: 'nonsense' }).currency, 'EUR');
+  assert.equal(readCert({ f15_remarks: null }).currency, 'CHF'); assert.equal(readCert({ f15_remarks: 'Works in Neuro research, European office' }).currency, 'CHF'); assert.equal(readCert({ f15_remarks: 'All values in US dollars' }).currency, 'USD'); assert.equal(readCert({ currency: 'SEK' }).currency, 'SEK');
+  assert.match(E.certificateChecks(readCert({ currency: 'CHF' }), 2026)[0], /mention EUR/); assert.deepEqual(E.certificateChecks(readCert({ currency: 'EUR' }), 2026), []);
+});
+test('82 a certificate in euros is converted once, at the rate of its months', () => {
+  const s = E.defaultState(), x = s.persons[0].periods[0], before = JSON.stringify(s); s.persons[0].periods.length = 1; const alone = JSON.stringify(s);
+  E.applyCertificate(x, readCert(), 0, 'upload', 2026); const rate = E.autoRate({ currency: 'EUR', from: 1, to: 10 }, E.PARAMS[2026]);
+  assert.ok(rate > .5 && rate < 1.5); assert.deepEqual([x.from, x.to, x.currency, x.rateSource, x.rate], [1, 10, 'EUR', 'auto', rate]);
+  let p = E.computeTax(s).persons[0].periods[0]; near(p.gross, 60000 * rate, 'gross'); near(p.deductible, 3840 * rate, 'field 9'); near(p.pension, 2400 * rate, 'field 10.1'); near(p.net, 53760 * rate, 'net');
+  assert.ok(E.computeTax(s).flags.some(f => f.id.startsWith('fxauto-')), 'the rate is to be confirmed'); assert.deepEqual(E.cleanState(JSON.parse(JSON.stringify(s)), 2026), s, 'survives saving');
+  Object.assign(x, { rate: .9, rateSource: 'user' }); near(E.computeTax(s).persons[0].periods[0].gross, 54000, 'own rate');
+  const e = E.asEstimate(x); assert.deepEqual([e.currency, e.annual, e.pension], ['EUR', 72000, 216]);
+  x.rate = null; assert.equal(E.computeTax(s).persons[0].periods[0].gross, 0); assert.ok(E.computeTax(s).flags.some(f => f.id.startsWith('fx-missing-')));
+  E.removeCertificate(x); assert.equal(JSON.stringify(s), alone, 'as before'); assert.ok(before.length > alone.length);
+  E.applyCertificate(x, readCert({ currency: 'SEK' }), 0, 'manual', 2026); assert.deepEqual([x.currency, x.currencyCode, x.rate], ['OTHER', 'SEK', null]);
+});
+test('83 a certificate in francs is never converted, also on a job in euros', () => {
+  const s = E.defaultState(), x = s.persons[0].periods[0]; Object.assign(x, { currency: 'EUR', rate: .9, rateSource: 'user' }); E.applyCertificate(x, readCert({ f15_remarks: null }), 0, 'manual', 2026);
+  near(E.computeTax(s).persons[0].periods[0].gross, 60000, 'francs'); delete x.certificate.foreign; near(E.computeTax(E.cleanState(s, 2026)).persons[0].periods[0].gross, 60000, 'older saves'); assert.ok(!E.computeTax(s).flags.some(f => /^fx/.test(f.id)));
 });
 
 console.log(`\n${passed} passed, ${failed} failed${skipped ? `, ${skipped} left out (they need the federal tables: run node server.mjs once)` : ''}`);
